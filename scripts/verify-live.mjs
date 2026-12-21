@@ -22,14 +22,16 @@ const entries = Object.entries(bundle.manifest);
 const paths = new Set(entries.map(([path]) => path));
 for (const path of ["/index.html", "/dropdeck-companion.zip", "/robots.txt", "/sitemap.xml"])
   assert.ok(paths.has(path), path);
-for (const [path, destination] of [["/",dashboard],["/setup",dashboard+"#auto-claim"]]) {
-  const response = await fetch("https://dropdeckapp.pages.dev"+path, {
-    method: "HEAD", credentials: "omit", redirect: "manual", signal: AbortSignal.timeout(15000),
-  });
-  assert.equal(response.status, 301, path);
-  assert.equal(response.headers.get("location"), destination);
-}
-console.log("Dashboard and setup shortcuts point to the installed extension’s origin.");
+const setup = await fetch(dashboard + "setup", {redirect:"manual", method:"HEAD"});
+assert.equal(setup.status, 302);
+assert.equal(setup.headers.get("location"), dashboard + "#auto-claim");
+const login = await fetch(dashboard + "api/steam", {redirect:"manual", credentials:"omit"});
+assert.equal(login.status,303);
+const steam = new URL(login.headers.get("location"));
+assert.equal(steam.origin, "https://steamcommunity.com");
+assert.equal(steam.searchParams.get("openid.realm"), dashboard);
+assert.equal(new URL(steam.searchParams.get("openid.return_to")).origin, new URL(dashboard).origin);
+console.log("Setup and Steam return to the public dashboard.");
 for (let i = 0; i < entries.length; i += 4) {
   await Promise.all(entries.slice(i, i + 4).map(async ([file, {hash, size}]) => {
     const expected = bundle.assets[hash];

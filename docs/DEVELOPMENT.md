@@ -52,7 +52,7 @@ Run `npm run bundle` first when testing dashboard changes individually. `npm run
 
 ## Cloudflare deployment
 
-The public shortcuts [dropdeckapp.pages.dev](https://dropdeckapp.pages.dev/) and [dropdeckapp.pages.dev/setup](https://dropdeckapp.pages.dev/setup) use [two static redirects](../cloudflare/shortcut/_redirects) on Cloudflare Pages. The application, Steam sign-in and extension use the same [Workers origin](https://games.dropdeck-app.workers.dev/) so existing browser storage and site permissions still work. Deploy the shortcut directory separately only when changing these destinations.
+[Dropdeck](https://dropdeckapp.pages.dev/) uses a [Pages Worker](../cloudflare/shortcut/_worker.js) with a service binding named `DASHBOARD` to the `games` Worker. It passes the original request through so cookies, Steam callbacks, extension permissions and local storage use the Pages domain. The old Workers address remains available for older extensions and guest libraries. Deploy the Pages folder separately when changing routing.
 
 1. Run `npm run test:release`. The [bundler](../scripts/bundle.mjs) produces the Worker module and a separate list of public files. Publish only the intended assets.
 2. For a new deployment, apply [schema.sql](../cloudflare/schema.sql) to D1 and bind it as `DB`. Set `DROPDECK_SIGNING_KEY` as an encrypted Worker secret generated from 32 random bytes encoded as hex. Preserve both bindings on updates. Rotating the key invalidates current sign-ins.

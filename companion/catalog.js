@@ -1,4 +1,4 @@
-export const dashboard = "https://games.dropdeck-app.workers.dev/";
+export const dashboard = "https://dropdeckapp.pages.dev/";
 const epic = "store.epicgames.com",
   gala = "freebies.indiegala.com",
   prime = "luna.amazon.com";

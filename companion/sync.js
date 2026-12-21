@@ -1,6 +1,6 @@
 // Chrome serializes this function into an isolated world on the Dropdeck tab.
 export async function dashboardSync(input, expected) {
-  const page = "https://games.dropdeck-app.workers.dev/#sync-claims";
+  const page = "https://dropdeckapp.pages.dev/#sync-claims";
   const completed = [];
   let added = 0;
   const unavailable = { error: "Couldn’t sync with Dropdeck. Check the dashboard and try again.", completed };

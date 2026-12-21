@@ -6,13 +6,17 @@
 
 The optional companion runs in desktop Brave or Chrome. You can use the dashboard without it. Open [setup](https://dropdeckapp.pages.dev/setup). When **Install from Chrome Web Store** appears, select it and confirm in your browser. Skip to [Choose your stores](#choose-your-stores). If the store listing is unavailable, use the manual steps below. Enable only one copy per browser profile.
 
+## Moving to the new address
+
+Open [Dropdeck](https://dropdeckapp.pages.dev/) and link the same Steam account to see your synced games. Browser-only games stay on the [original dashboard](https://games.dropdeck-app.workers.dev/). You can link Steam there and use **Copy browser games** to transfer them before switching. The 1.6.6 companion still uses that address. Version 1.6.7 uses the Pages site. Check your library destination after updating.
+
 ## Install the companion manually
 
 1. Open [setup](https://dropdeckapp.pages.dev/setup). If **Save extension folder** is available, create and select an empty folder called `Dropdeck` somewhere you can keep it. Approve writing the files there.
 2. Open a new tab. Enter `brave://extensions` in Brave or `chrome://extensions` in Chrome. Turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder containing `manifest.json`. Leave that folder in place. Your browser uses it to run the extension.
 
-**No folder picker?** [Download the ZIP](https://games.dropdeck-app.workers.dev/dropdeck-companion.zip) instead. With Developer mode on, drag the ZIP from your file manager onto the Extensions page. If the browser declines it, unzip the archive and use **Load unpacked** on the extracted folder. You can also load the [companion source folder](companion/) from a checkout of this repository.
+**No folder picker?** [Download the ZIP](https://dropdeckapp.pages.dev/dropdeck-companion.zip) instead. With Developer mode on, drag the ZIP from your file manager onto the Extensions page. If the browser declines it, unzip the archive and use **Load unpacked** on the extracted folder. You can also load the [companion source folder](companion/) from a checkout of this repository.
 
 The first installation opens **Stores** in a new tab. If that tab is missing, open the browser’s Extensions menu and choose **Dropdeck**. No store is selected until you choose one.
 
@@ -81,6 +85,6 @@ Purchase histories can miss physical games, subscriptions or older orders. Use *
 
 ## Update or remove
 
-The current companion is **1.6.6**. Unpacked installs require manual updates. Replace the files in the original extension folder with the contents of the latest ZIP, then choose **Reload** on the Dropdeck card in Extensions. Refresh the dashboard. Keeping the original folder helps preserve your settings.
+The current companion is **1.6.7**. Unpacked installs require manual updates. Replace the files in the original extension folder with the contents of the latest ZIP, then choose **Reload** on the Dropdeck card in Extensions. Refresh the dashboard. Keeping the original folder helps preserve your settings.
 
 Use the Extensions page to disable or remove Dropdeck. Removing the extension clears its local settings and Activity. Guest and linked library records are managed separately. See [Privacy](PRIVACY.md#your-controls).

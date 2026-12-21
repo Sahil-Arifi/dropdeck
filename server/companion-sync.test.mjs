@@ -18,7 +18,7 @@ function fixture(profile, local = "[]") {
   const requests = [];
   const state = { target: profile.steam || "guest" };
   const changes = [];
-  const location = { href: "https://games.dropdeck-app.workers.dev/#sync-claims" };
+  const location = { href: "https://dropdeckapp.pages.dev/#sync-claims" };
   const sync = runInNewContext("(" + dashboardSync.toString() + ")", {
     location,
     chrome: { storage: { local: { get: async () => state } } },

@@ -13,10 +13,12 @@ assert.ok(html.includes(`rel="canonical" href="${dashboard}"`));
 assert.ok(html.includes(`property="og:url" content="${dashboard}"`));
 assert.ok(read("public/sitemap.xml").includes(`<loc>${dashboard}</loc>`));
 assert.ok(read("public/robots.txt").includes(`Sitemap: ${dashboard}sitemap.xml`));
-assert.deepEqual(read("cloudflare/shortcut/_redirects").trim().split("\n"), [
-  `/ ${dashboard} 301`,
-  `/setup ${dashboard}#auto-claim 301`,
-]);
+const {default:pages} = await import("../cloudflare/shortcut/_worker.js");
+const home = new Request(dashboard);
+const service = {DASHBOARD:{fetch:request=>request}};
+assert.equal(await pages.fetch(home,service),home);
+assert.equal((await pages.fetch(new Request(dashboard+"setup"),service)).headers.get("location"),dashboard+"#auto-claim");
+assert.equal((await pages.fetch(new Request("https://preview.example/api/library"),service)).status,404);
 const md = ["README.md", "SETUP.md", "PRIVACY.md", "docs/DEVELOPMENT.md"];
 let local = 0;
 for (const f of md)
