@@ -1,0 +1,76 @@
+/* Keep the controls anchored when the active store, slide or game changes. */
+html { scrollbar-gutter:stable }
+.spotlight { height:clamp(330px,26.1vw,400px) }
+.spotlight .billboard { flex:none; min-width:0 }
+.spotlight .billboard h1 button { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.spotlight .billboard .primary { min-width:172px; justify-content:center }
+.browse .sectionTitle { min-height:36px; flex-wrap:nowrap }
+.browse .sectionTitle h2 { min-width:0; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.browse .sectionTitle .reset { flex:none }
+.grid .cardPrice,.list .cardPrice { display:flex; align-items:baseline; gap:8px; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--lime) }
+.grid .cardPrice { margin-top:9px }
+.cardPrice small { font-size:.8rem; color:var(--sub) }
+.cardPrice b { font-weight:650 }
+.meta .delivery { flex:none; font-size:.81rem; color:#d4d6df }
+.list .game:has(.cardPrice) .meta { gap:10px; flex-wrap:wrap }
+.list .game:has(.cardPrice) .meta span { overflow:hidden }
+.browserMerge { padding:14px 0 }
+.browserMerge .soft { margin-top:10px }
+.walkthrough { display:flex; flex-direction:column; height:min(355px,85dvh); overflow:auto }
+.walkthrough .eyebrow { color:var(--lime); font-size:.85rem }
+.walkthrough .steps { display:flex; gap:6px; margin:23px 0 27px }
+.walkthrough .steps span { height:3px; flex:1; border-radius:2px; background:#414247; transition:background .2s }
+.walkthrough .steps [data-filled=true] { background:var(--lime) }
+.walkthrough p { margin:14px 0 20px; line-height:1.6 }
+.walkthrough .actions { margin-top:auto; flex-wrap:nowrap }
+.walkthrough .actions .primary { width:132px; justify-content:center }
+.automation .replayGuide { margin:7px 0 12px }
+dialog:has(.detailCopy) { width:min(510px,94vw); height:min(650px,90dvh); overflow:hidden }
+dialog:has(.detailCopy) .modalInner { height:100%; display:flex; flex-direction:column }
+dialog:has(.detailCopy) .detailArt { flex:none; width:100%; aspect-ratio:auto; height:clamp(85px,32dvh,258px) }
+.pad.details { display:flex; flex:1; min-height:0; flex-direction:column; padding:22px 25px 14px }
+.detailCopy { flex:1; overflow:auto; scrollbar-width:thin; scrollbar-color:#515359 transparent; overscroll-behavior:contain; padding-right:6px }
+.detailCopy p { font-size:.91rem; line-height:1.55 }
+.details .actions { flex:none; margin:14px 0 0; align-items:center; gap:8px; flex-wrap:nowrap }
+.details .actions :is(.soft,.primary) { justify-content:center; height:43px; padding-inline:15px; font-size:.9rem; white-space:nowrap }
+.details .actions a { width:156px }
+.details .actions .save { margin-left:auto; flex:none; width:40px; height:40px }
+.details .detailLinks { flex:none; margin-top:7px; justify-content:space-between; height:38px; flex-wrap:nowrap }
+.details .detailLinks button { font-size:.85rem }
+@media(max-width:920px) {
+  .spotlight { height:318px }
+  .list .cardPrice { flex-direction:column; align-items:flex-end; gap:3px }
+}
+@media(max-width:640px) {
+  .spotlight { height:360px }
+  .spotlight .billboard .primary { min-width:140px }
+  .grid .game:has(.cardPrice) .meta { flex-direction:column; align-items:flex-start; gap:3px; min-height:39px }
+  .cardPrice small { font-size:.72rem }
+  .grid .cardPrice { margin-top:3px; flex-wrap:wrap; gap:2px 6px }
+  .grid .meta .delivery { font-size:.75rem }
+  .list .game:has(.cardPrice) .meta { flex-direction:column; align-items:flex-start; gap:3px }
+  .list .game:has(.cardPrice) .tag { display:none }
+  .list .game:has(.cardPrice) { gap:8px }
+  .list .cardPrice { font-size:.84rem }
+  .browse .sectionTitle { min-height:29px; gap:10px }
+  .browse .sectionTitle .reset { font-size:.78rem }
+  dialog:has(.detailCopy) .detailArt { height:min(47vw,29dvh) }
+  .pad.details { padding:20px 16px 10px }
+  .details .actions :is(.soft,.primary) { padding-inline:9px; font-size:.82rem; gap:5px }
+  .details .actions a { width:auto; flex:1 }
+  .details .actions .reroll { flex:1 }
+  .details .detailLinks { gap:7px }
+  .details .detailLinks button { font-size:.76rem }
+  .walkthrough { height:min(392px,85dvh) }
+}
+@media(max-width:405px) {
+  .top:not(.searching) .search { position:relative; padding:0; justify-content:center }
+  .top:not(.searching) .search input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+  .top:not(.searching) .search button { display:none }
+  .details .actions .primary svg,.details .actions .soft svg { display:none }
+}
+@media(max-height:520px) {
+  dialog:has(.detailCopy) .detailArt { height:18dvh }
+  .pad.details { padding:10px 16px 3px }
+  .details .actions { margin-top:6px }
+}

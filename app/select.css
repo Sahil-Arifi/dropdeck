@@ -1,0 +1,99 @@
+.ddCompact {
+  flex: none;
+}
+.field > .ddTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 8px;
+  height: 43px;
+  width: 100%;
+  padding-inline: 13px;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  color: var(--text);
+  background: #222328;
+  font-size: .93rem;
+  letter-spacing: -.018em;
+  text-align: left;
+}
+.ddTrigger > span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ddTrigger > svg {
+  color: var(--sub);
+  transition: color .16s, rotate .22s var(--glide);
+}
+.filterbar .ddTrigger, .calendar .ddTrigger { background: var(--card) }
+.wide .filterbar .ddTrigger { background: #222328; font-size: .89rem }
+.calendar .sectionTitle .ddTrigger { width: 155px }
+.field > .ddTrigger:hover { border-color: #ffffff46 }
+.field > .ddTrigger[aria-expanded="true"] {
+  border-color: #b1f75d80;
+  box-shadow: 0 0 0 3px #b1f75d0e;
+}
+.ddTrigger[aria-expanded="true"] > svg { color: var(--lime); rotate: 180deg }
+.ddCompact .ddTrigger[data-selected] { color: #111216; background: #f5f5f6; font-weight: 630 }
+.ddCompact .ddTrigger[data-selected] > svg { color: inherit }
+
+.ddOptions {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 100;
+  width: max-content;
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #595a62 transparent;
+  color: var(--text);
+  background: #202126;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px #0007, 0 2px 7px #0004;
+  font-size: .9rem;
+  font-weight: 495;
+  letter-spacing: -.012em;
+  text-align: left;
+  white-space: normal;
+  user-select: none;
+  transform-origin: center top;
+}
+.ddOptions[data-side="above"] { transform-origin: center bottom }
+.ddOptions [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 37px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color .12s, background-color .12s;
+}
+.ddOptions [role="option"] > span { flex: 1; overflow-wrap: anywhere }
+.ddOptions [role="option"] > small { font-size: .7rem; font-weight: 600; color: var(--sub) }
+.ddOptions [aria-selected="true"] { color: var(--lime); font-weight: 610 }
+.ddOptions [data-active] { background: #ffffff12 }
+.ddOptions [data-active][aria-selected="true"] { background: #b1f75d14 }
+@media (prefers-reduced-motion: no-preference) {
+  .ddOptions:popover-open { animation: dd-open .16s var(--glide) }
+  @keyframes dd-open { from { opacity: 0; transform: scale(.975) } }
+}
+@media (pointer: coarse) {
+  .ddOptions [role="option"] { min-height: 44px }
+}
+@media (max-width: 760px) {
+  .calendar .sectionTitle .ddTrigger { width: 126px }
+}
+@media (max-width: 640px) {
+  .wide .filterbar .ddTrigger, .filterbar .ddTrigger, .calendar .sectionTitle .ddTrigger {
+    padding-inline: 9px;
+    gap: 4px;
+    font-size: .85rem;
+  }
+  .calendar .sectionTitle .ddTrigger { width: 115px }
+}

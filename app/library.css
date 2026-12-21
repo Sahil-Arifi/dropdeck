@@ -1,0 +1,174 @@
+.libraryActions,
+.libraryBar,
+.libraryFilters,
+.librarySearch,
+.librarySync summary,
+.librarySync li {
+  display: flex;
+  align-items: center;
+}
+.library .sectionTitle { flex-wrap: wrap; row-gap: 12px }
+.libraryActions { gap: 16px }
+.libraryActions .soft { padding-inline: 13px }
+.librarySync {
+  border-bottom: 1px solid var(--line);
+  margin: 3px 0 19px;
+  padding-bottom: 8px;
+}
+.librarySync summary {
+  gap: 9px;
+  min-height: 40px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  list-style: none;
+  color: var(--sub);
+  font-size: .875rem;
+  font-weight: 510;
+  letter-spacing: -.014em;
+  line-height: 1.5;
+  transition: color .2s;
+}
+.librarySync summary::-webkit-details-marker { display: none }
+.librarySync summary small { color: #f3c985; font-size: inherit }
+.librarySync summary:hover,
+.librarySync[open] summary { color: var(--text) }
+.librarySync summary svg:last-child { transition: rotate .2s var(--glide) }
+.librarySync[open] summary svg:last-child { rotate: 180deg }
+.librarySync p,
+.librarySync ul { max-width: 680px; font-size: .88rem; margin: 6px 0 14px }
+.librarySync b { color: var(--text); font-weight: 520 }
+.librarySync .text { color: var(--lime) }
+.librarySync ul { list-style: none; padding: 0 }
+.librarySync li { gap: 12px; padding: 10px 0; min-height: 47px }
+.librarySync li + li { border-top: 1px solid var(--line) }
+.librarySync li > :first-child { width: 20px; text-align: center; flex: none }
+.librarySync li span { font-weight: 550 }
+.librarySync li div { margin-left: auto; text-align: right; color: var(--sub); font-size: .82rem }
+.librarySync li small { display: block; margin-top: 3px; color: var(--sub); font-size: .78rem }
+.librarySync li a { color: inherit; text-decoration: underline; text-underline-offset: 3px }
+.librarySync li a:hover { color: var(--text) }
+.librarySync time { white-space: nowrap }
+.librarySync time.withCount::before { content: " · " }
+.librarySync [data-state=synced], .librarySync .syncing { color: var(--lime) }
+.librarySync li [data-state]:not([data-state=synced]) { color: #f3c985 }
+.libraryBar { justify-content: space-between; margin: 18px 0 24px; gap: 14px; flex-wrap: wrap }
+.libraryFilters { gap: 10px; min-width: 0 }
+.libraryFilters .field { width: 156px }
+.libraryFilters .field > span { display: none }
+.librarySearch,
+.libraryFilters .field .ddTrigger {
+  height: 38px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: .86rem;
+}
+.libraryFilters .field .ddTrigger:hover { border-color: #ffffff40 }
+.librarySearch {
+  width: clamp(180px, 20vw, 288px);
+  padding: 0 11px;
+  gap: 9px;
+  min-width: 0;
+  color: var(--sub);
+  transition: border-color .15s;
+}
+.librarySearch:focus-within { border-color: var(--lime) }
+.librarySearch input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+.librarySearch input::placeholder { color: var(--sub) }
+.librarySearch button { width: 30px; height: 36px; margin-right: -5px; flex: none }
+.librarySearch button:hover { color: white }
+.libraryCount { font-size: .84rem; margin: -9px 0 17px }
+.libraryMore { flex-direction: column; align-items: center; gap: 10px; color: var(--sub); font-size: .82rem }
+.libraryMore button { color: var(--text) }
+.libraryDate { font-size: .8rem }
+
+/* Compact typographic covers for owned titles with no artwork in the store. */
+.titleCover {
+  --paper: #252d46;
+  --ink: #aabfff;
+  color: var(--ink);
+  background: var(--paper);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.titleCover[data-ink="1"] { --paper: #422129; --ink: #ffab91 }
+.titleCover[data-ink="2"] { --paper: #163a32; --ink: #9edbbf }
+.titleCover[data-ink="3"] { --paper: #38294b; --ink: #d8b4fc }
+.titleCover[data-ink="4"] { --paper: #443628; --ink: #ffd693 }
+.titleCover[data-ink="5"] { --paper: #19313e; --ink: #89d2eb }
+.titleCover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(67% 0, 100% 0, 100% 100%, 37% 100%);
+  background: repeating-linear-gradient(-64deg, currentColor 0 2px, transparent 2px 9px);
+  opacity: .16;
+}
+.titleCover span,
+.titleCover b {
+  position: absolute;
+  left: 7%;
+  bottom: 12%;
+  width: 85%;
+  text-transform: uppercase;
+  font: 400 11cqw/1.08 Anton, sans-serif;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.titleCover span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.titleCover span.short { font-size: 14cqw; -webkit-line-clamp: 2 }
+.titleCover span.long { font-size: 9cqw; -webkit-line-clamp: 4 }
+.titleCover b { display: none; font-size: 24cqw }
+.list .titleCover span { display: none }
+.list .titleCover b { display: block }
+@media (prefers-reduced-motion: no-preference) {
+  .librarySync .syncing { animation: import-spin 1.7s linear infinite }
+  @keyframes import-spin { to { rotate: 360deg } }
+  .librarySync[open] :is(ul,p) { animation: reveal .2s var(--glide) }
+  .titleCover :is(span,b) { transition: transform .28s var(--glide); transform-origin: left bottom }
+  .game:has(h3 button:hover) .titleCover :is(span,b) { transform: scale(1.035) }
+}
+@media (max-width: 920px) {
+  .library .meta > .libraryDate { display: none }
+}
+@media (max-width: 700px) {
+  .libraryFilters { width: 100% }
+  .librarySearch { flex: 1 }
+  .libraryFilters .field { width: min(44%, 156px) }
+  .libraryActions { gap: 10px }
+  .libraryActions .soft { font-size: .81rem; padding-inline: 9px; height: 35px }
+  .libraryActions .text { font-size: .83rem }
+  .librarySync li span { flex: none }
+  .librarySync li small { max-width: 155px }
+  .librarySync time.withCount { display: block }
+  .librarySync time.withCount::before { content: none }
+  .libraryBar { margin-bottom: 18px }
+}
+@media (max-width: 460px) {
+  .library .sectionTitle { gap: 6px 12px }
+  .libraryActions { gap: 8px }
+  .libraryActions .text { font-size: .77rem }
+  .libraryActions .views { padding-left: 0 }
+  .libraryActions .views::before { display: none }
+  .libraryFilters { gap: 7px }
+  .librarySearch { padding-inline: 8px; gap: 6px }
+  .librarySearch input { font-size: .85rem }
+  .libraryFilters .field .ddTrigger { padding-inline: 9px; gap: 5px; font-size: .81rem }
+}

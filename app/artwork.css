@@ -1,0 +1,25 @@
+/* Keep logos and edges visible. Only the cinematic spotlight uses a crop. */
+img.art.fittedArt {
+  object-fit: contain;
+  object-position: center;
+}
+.game:has(h3 button:hover) .cover .fittedArt {
+  transform: none;
+}
+
+/* The muted backdrop is independent of the image and has no layout size. */
+.artBackdrop { display: none }
+:is(.cover, .detailArt, .importCover) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.cover, .detailArt, .importCover) > .artBackdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: .5;
+  pointer-events: none;
+}

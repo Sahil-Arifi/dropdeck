@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dropdeck</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <img src="icon48.png" width="32" height="32" alt="" />Dropdeck
+        <span class="tabOnly installed"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 3.5" /></svg>Installed</span>
+      </h1>
+      <a href="https://games.dropdeck-app.workers.dev/" target="_blank" rel="noopener noreferrer">
+        Dashboard
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" /></svg>
+      </a>
+    </header>
+    <section class="check" aria-label="Check for free games">
+      <div role="status">
+        <strong id="status">Getting ready…</strong>
+        <p id="next"></p>
+      </div>
+      <button id="check" disabled>
+        <svg aria-hidden="true" viewBox="0 0 16 16">
+          <path d="M14 7A6 6 0 0 0 3 5L2 6m0-4v4h4M2 9a6 6 0 0 0 11 2l1-1m0 4v-4h-4" />
+        </svg>
+        <span>Check now</span>
+      </button>
+    </section>
+    <div class="error" role="alert" hidden><span></span><button id="retry">Refresh</button></div>
+    <nav aria-label="Companion">
+      <button id="storesTab" aria-pressed="true" aria-controls="stores">Stores</button>
+      <button id="libraryTab" aria-pressed="false" aria-controls="library" hidden>Library</button>
+      <button id="activityTab" aria-pressed="false" aria-controls="activity">Activity</button>
+      <button id="settingsTab" aria-pressed="false" aria-controls="settings">Settings</button>
+    </nav>
+    <main>
+      <div id="stores">
+        <section id="auto" hidden>
+          <div class="line">
+            <h2>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m9.5 1-8 8h5.8l-1 6 8-8H8.5z" /></svg>
+              Auto-claim
+            </h2>
+            <button id="frequency" aria-controls="settings" disabled></button>
+          </div>
+          <p id="setup"></p>
+          <div class="rows"></div>
+          <div class="claimRow">
+            <label for="steamConsent">Steam · Free to keep</label>
+            <button class="store" id="steamConsent" role="switch" aria-label="Steam auto-claim" aria-checked="false" aria-describedby="steamInfo" disabled>
+              <i></i>
+            </button>
+          </div>
+          <p id="steamInfo">Limited-time $0 base games only. <a href="https://store.steampowered.com/subscriber_agreement/#4" target="_blank" rel="noopener noreferrer">Steam prohibits automation</a> and may restrict or close your account.</p>
+          <div id="steamStatus" class="line" hidden>
+            <small id="steamResult" role="status"></small>
+            <button id="steamCheck" disabled>Check Steam</button>
+          </div>
+        </section>
+        <section id="review" hidden>
+          <h2>
+            <svg aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M2 12c3-3 0-9 6-9s3 6 6 9zM8 1v2M6.5 14a2 2 0 0 0 3 0" />
+            </svg>
+            Alerts only
+          </h2>
+          <div class="rows"></div>
+        </section>
+      </div>
+      <div id="library" hidden>
+        <div class="line">
+          <h2>Daily library imports</h2>
+          <small id="lastImport"></small>
+        </div>
+        <p>Import existing games from selected stores once a day. Some games may be missing. Imports never claim games.</p>
+        <button id="librarySettings" hidden>Turn on Settings → Sync games to Dropdeck</button>
+        <div id="libraryStores"></div>
+        <button id="bindLibrary" class="checkOne" hidden>Sync to linked Steam profile</button>
+        <button id="libraryRun" disabled>Enable PC stores and import</button>
+        <p id="libraryProgress" role="status"></p>
+      </div>
+      <div id="activity" hidden>
+        <p id="autoTime" hidden></p>
+        <p id="empty">Your checks will appear here.</p>
+        <ul></ul>
+      </div>
+      <div id="settings" hidden>
+        <div class="fields">
+          <label>
+            Check frequency
+            <select id="schedule" disabled>
+              <option value="0">Manual only</option>
+              <option value="1">Every hour</option>
+              <option value="6">Every 6 hours</option>
+              <option value="12">Every 12 hours</option>
+              <option value="24">Every day</option>
+            </select>
+          </label>
+          <label>
+            Store region
+            <select id="country" disabled></select>
+          </label>
+        </div>
+        <p id="scheduleInfo">Checks run while this browser is running. Missed checks resume when you reopen it. Leave stores signed in.</p>
+        <button
+          class="store"
+          id="sync"
+          role="switch"
+          aria-checked="false"
+          aria-describedby="syncInfo"
+          disabled
+        >
+          Sync games to Dropdeck<i></i>
+        </button>
+        <p id="syncInfo">
+          Add new claims and games the store confirms you already own to your Dropdeck library. Sync runs in a background tab.
+        </p>
+        <section id="epicSettings" hidden>
+          <button class="store" id="epicConsent" role="switch" aria-checked="false" aria-describedby="epicInfo" disabled>
+            Epic $0.00 checkout<i></i>
+          </button>
+          <p id="epicInfo">By enabling this, I certify I’m over 18, authorized to use the payment method
+            and agree to the <a href="https://www.epicgames.com/store/eula?lang=en-US" target="_blank" rel="noopener noreferrer">Epic End User License Agreement</a>
+            for single-game $0.00 “Add to library” orders.</p>
+        </section>
+        <section id="gogSettings" hidden>
+          <button class="store" id="gogConsent" role="switch" aria-checked="false" aria-describedby="gogInfo" disabled>
+            GOG giveaway marketing<i></i>
+          </button>
+          <p id="gogInfo">For free GOG giveaways, I agree to receive marketing from GOG by email and through
+            GOG and its trusted partners’ services. Turning this off stops future approvals. Manage existing consent on GOG.</p>
+        </section>
+        <section id="partnerSettings" hidden>
+          <button class="store" id="partnerConsent" role="switch" aria-checked="false" aria-describedby="partnerInfo" disabled>
+            Prime to GOG<i></i>
+          </button>
+          <p id="partnerInfo">Use included single-game codes from the signed-in Prime account on the signed-in GOG account. Each code works once. Both stores must stay enabled.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="tabOnly">
+      <p>Changes save automatically.<br />Find Dropdeck again in <b>Extensions</b>.</p>
+      <button id="closeSetup">Close setup</button>
+    </footer>
+  </body>
+</html>

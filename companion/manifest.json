@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Dropdeck · Auto-claim",
+  "description": "Check free PC games and collect eligible offers in your signed-in browser. Choose stores individually.",
+  "version": "1.6.5",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "Dropdeck", "default_popup": "popup.html" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "permissions": ["storage", "alarms", "scripting", "notifications"],
+  "host_permissions": ["https://games.dropdeck-app.workers.dev/*"],
+  "optional_host_permissions": [
+    "https://store.epicgames.com/*",
+    "https://www.epicgames.com/*",
+    "https://www.gog.com/*",
+    "https://freebies.indiegala.com/*",
+    "https://luna.amazon.com/*",
+    "https://www.indiegala.com/*",
+    "https://accounts.epicgames.com/*",
+    "https://steamcommunity.com/*",
+    "https://store.steampowered.com/*",
+    "https://account.microsoft.com/*",
+    "https://library.playstation.com/*",
+    "https://ec.nintendo.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://games.dropdeck-app.workers.dev/*"],
+      "js": ["status.js"]
+    }
+  ]
+}

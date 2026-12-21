@@ -1,0 +1,43 @@
+{
+  "name": "dropdeck-games",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test server/*.test.mjs scripts/test-local-schedule.mjs",
+    "test:onboarding": "node scripts/test-onboarding.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "test:release": "npm run bundle && npm test && npm run test:companion && npm run test:onboarding && npm run test:dashboard && npm run test:prices",
+    "test:dashboard": "node scripts/test-dashboard.mjs",
+    "test:prices": "node scripts/test-prices.mjs",
+    "test:companion": "node scripts/test-popup.mjs && node scripts/test-companion.mjs && node scripts/test-library.mjs && node scripts/test-consoles.mjs && node scripts/test-steam-keep.mjs && node scripts/test-steam-extension.mjs",
+    "bundle": "npm run build && node scripts/bundle.mjs",
+    "companion": "node scripts/companion.mjs",
+    "predev": "npm run companion",
+    "prebuild": "npm run companion"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "^0.180.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "6.0.2",
+    "esbuild": "0.27.5",
+    "fflate": "0.8.2",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "vite": "8.0.13"
+  }
+}

@@ -1,0 +1,41 @@
+.shuffleGame {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  min-height: 40px;
+  color: var(--sub);
+}
+.shuffleGame svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.shuffleDie,
+.shuffleGame:is(:hover, :focus-visible) {
+  color: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shuffleGame:active {
+    scale: 0.93;
+  }
+}
+@media (max-width: 1070px) {
+  .shuffleGame {
+    width: 36px;
+  }
+}
+@media (max-width: 420px) {
+  .shuffleGame {
+    width: 32px;
+  }
+}
+@media (max-width: 370px) {
+  nav:has(.shuffleGame) button {
+    font-size: 0.79rem;
+  }
+  .shuffleGame {
+    width: 30px;
+  }
+}

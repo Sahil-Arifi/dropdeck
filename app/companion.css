@@ -1,0 +1,346 @@
+.autoButton {
+  color: #d6d8df;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-weight: 560;
+  font-size: 0.85rem;
+  letter-spacing: -0.02em;
+  min-height: 36px;
+}
+.autoButton svg,
+.companionStatus > svg,
+.capabilities > div > svg:last-child {
+  color: var(--lime);
+}
+.autoButton.live svg {
+  fill: var(--lime);
+}
+.autoButton:hover {
+  color: var(--lime);
+}
+.autoButton svg {
+  transition:
+    transform 0.32s var(--glide),
+    fill 0.2s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .autoButton:hover svg {
+    transform: rotate(12deg) scale(1.15);
+    fill: var(--lime);
+  }
+  .automation summary:hover {
+    color: var(--lime);
+  }
+  .automation details[open] > :is(p, ol) {
+    animation: reveal 0.22s var(--glide);
+  }
+}
+@media (min-width: 921px) and (max-width: 1230px), (max-width: 700px) {
+  .autoButton span {
+    display: none;
+  }
+  .autoButton {
+    width: 26px;
+    justify-content: center;
+  }
+}
+@media (max-width: 405px) {
+  .top:not(.searching) .search:has(input:placeholder-shown)::after {
+    display: none;
+  }
+  .top:not(.searching) .search {
+    max-width: 40px;
+  }
+}
+.automation .eyebrow {
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+.automation h2 {
+  font-size: 1.85rem;
+  letter-spacing: -0.05em;
+}
+.automation p {
+  margin-top: 9px;
+  line-height: 1.5;
+}
+.companionStatus,
+.capabilities > div {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.companionStatus {
+  margin-top: 18px;
+  padding: 16px;
+  background: #23262a;
+  border-radius: 11px;
+}
+.companionStatus p {
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+.capabilities {
+  margin: 17px 0;
+  display: grid;
+  gap: 3px;
+}
+.capabilities > div {
+  min-height: 49px;
+}
+.capabilities > div > :first-child {
+  width: 23px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.capabilities > div > span {
+  flex: 1;
+}
+.capabilities b,
+.companionStatus b {
+  font-size: 0.91rem;
+  letter-spacing: -0.02em;
+  font-weight: 590;
+}
+.capabilities small {
+  display: block;
+  color: var(--sub);
+  font-size: 0.8rem;
+  margin-top: 3px;
+}
+.getCompanion {
+  width: 100%;
+  margin-top: 16px;
+}
+.automation .installSteps { margin-top: 16px; border-bottom: 1px solid var(--line) }
+.automation details {
+  border-top: 1px solid var(--line);
+}
+.automation summary {
+  font-size: 0.9rem;
+  padding: 15px 0;
+  cursor: pointer;
+  font-weight: 560;
+  transition: color 0.18s;
+}
+.automation ol {
+  padding-left: 1.25rem;
+  margin: 0 0 15px;
+}
+.automation li,
+.automation details p {
+  font-size: 0.84rem;
+  margin: 0 0 8px;
+  line-height: 1.52;
+  color: var(--sub);
+}
+.automation li::marker,
+.automation details a,
+.automation .text {
+  color: var(--lime);
+}
+.automation li b,
+.automation code {
+  color: #d7d8da;
+  font-weight: 500;
+}
+.automation :is(.text, details p:last-child) {
+  margin-bottom: 16px;
+}
+.automation code {
+  overflow-wrap: anywhere;
+}
+.automation .ig {
+  font-size: 0.94rem;
+}
+.note .text {
+  margin-top: 12px;
+  color: var(--lime);
+}
+.autoButton {
+  border-radius: 7px;
+}
+@media (max-width: 350px) {
+  .getCompanion {
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+}
+.automation .note { margin:14px 0; }
+
+/* Account links show the last observed store outcome, independent of permissions. */
+.settings .accountHeading,
+.storeAccount,
+.storeAction,
+.importRow,
+.importRow small,
+.importTitle > span {
+  display: flex;
+  align-items: center;
+}
+.settings .accountHeading {
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.settings .accountHeading h3 { margin: 0 }
+.accountHeading .text { color: var(--lime); min-height: 32px }
+.storeAccount {
+  gap: 14px;
+  min-height: 60px;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 9px;
+}
+.storeAccount > :first-child { width: 23px; flex: none; text-align: center }
+.storeAccount > span:first-of-type,
+.importRow > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.storeAccount strong,
+.importRow strong {
+  display: block;
+  font-size: .91rem;
+  line-height: 1.32;
+  font-weight: 590;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.storeAccount small,
+.importRow small {
+  font-size: .79rem;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.storeAccount small { display: block }
+.storeAccount[data-state="confirmed"] small { color: var(--lime) }
+.storeAccount[data-state="sign-in"] small { color: #ffcb86 }
+.storeAction {
+  color: #ced0d7;
+  gap: 5px;
+  font-size: .825rem;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.settings p.profileHint { font-size: .83rem }
+.storeAccount:focus-visible .storeAction { color: var(--lime) }
+@media (hover: hover) {
+  .storeAccount:hover { background: var(--hover) }
+  .storeAccount:hover .storeAction { color: var(--lime) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .storeAction svg { transition: transform .18s var(--glide) }
+  .storeAccount:hover .storeAction svg { transform: translate(2px, -2px) }
+}
+
+.importGames > p { margin-top: 9px }
+.importFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(135px, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.importTitle > span {
+  color: var(--sub);
+  height: 43px;
+  gap: 8px;
+  padding-left: 12px;
+  border-radius: 9px;
+  border: 1px solid #ffffff20;
+  background: #222328;
+}
+.importTitle > span:focus-within {
+  border-color: #b1f75d99;
+  box-shadow: 0 0 0 3px #b1f75d12;
+}
+.importFields input {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: .93rem;
+  font-weight: 450;
+}
+.importTitle button { height: 40px; min-width: 32px }
+.importTitle button:hover { color: var(--text) }
+.importGames .importStatus { font-size: .84rem; margin-top: 18px }
+.importStatus:empty { display: none }
+.importResults {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style-type: none;
+}
+.importRow {
+  padding: 12px 0;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+.importRow:last-child { padding-bottom: 0 }
+.importCover {
+  width: 76px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--hover);
+}
+.importRow .noart svg { width: 22px }
+.importRow small { gap: 6px }
+.importRow .soft {
+  height: 35px;
+  padding: 0 11px;
+  gap: 5px;
+  font-size: .84rem;
+}
+.importRow .soft:disabled { color: var(--lime); background: transparent; border-color: transparent }
+@media (max-width: 480px) {
+  .importFields { grid-template-columns: 1fr }
+  .importRow { gap: 9px }
+  .importCover { width: 56px }
+  .importRow .soft { padding-inline: 7px; height: 40px }
+  .importRow strong { font-size: .86rem }
+}
+
+.automation div.installSteps {
+  margin-top: 0;
+  border-top: 0;
+  padding-bottom: 15px;
+}
+.installer { display: grid; justify-items: center; gap: 10px }
+.installer .getCompanion { justify-content: center }
+.installer .getCompanion:disabled { pointer-events: none }
+.downloadAlt, .copyLocation button, .setupDocs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+  font-size: .8rem;
+  letter-spacing: -.01em;
+}
+.downloadAlt { color: var(--sub); min-height: 26px }
+.automation .setupList { margin: 16px 0 14px; padding-left: 1.05rem }
+.setupList li { padding-left: 5px; margin-bottom: 11px }
+.setupList li::marker { font-weight: 650 }
+.copyLocation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 6px 12px;
+}
+.copyLocation code { user-select: all; font-size: .82rem }
+.copyLocation button, .setupDocs, .verifyCompanion button { color: var(--lime); min-height: 29px }
+.downloadAlt:hover, .copyLocation button:hover, .setupDocs:hover, .verifyCompanion button:hover { color: white }
+.setupDocs { margin-top: 5px }
+.automation .verifyCompanion { color: var(--sub); font-size: .8rem }
+.verifyCompanion button { min-height: 0; font-size: inherit }
+.setupError:not(:empty) { color: #ffca91; margin-top: 10px; font-size: .84rem; line-height: 1.45 }

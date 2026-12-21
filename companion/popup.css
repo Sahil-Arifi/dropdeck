@@ -1,0 +1,349 @@
+:root {
+  color-scheme: dark;
+  --base: #0d0e10;
+  --line: #2c2d32;
+  --panel: #191a1e;
+  --text: #f7f7f8;
+  --sub: #a4a5ae;
+  --lime: #b1f75d;
+  background: var(--base);
+  color: var(--text);
+  font: 13px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, ul { margin: 0 }
+body { width: 364px; height: 564px; display: flex; flex-direction: column }
+body > :not(main) { flex: none }
+button, a, select {
+  text-decoration: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color .16s, color .16s, opacity .16s, transform .16s;
+}
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+:disabled { cursor: default; opacity: .6 }
+a:hover { color: var(--text) }
+button:active:enabled, a:active { transform: scale(.98) }
+svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header, h1, h2, header a, nav, .check, #check, .error, .store, .entry, .line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+header, .check, .error, .store, .line { justify-content: space-between }
+header { padding: 12px 18px 10px 14px }
+h1 { font-size: 20px; letter-spacing: -.058em; font-weight: 790 }
+h1 img { transition: transform .28s cubic-bezier(.24,.8,.1,1.45) }
+h1:hover img { transform: translateY(-2px) rotate(-8deg) }
+header a, p, .entry small, .fields { font-size: 12px; color: var(--sub) }
+header a { gap: 5px; font-weight: 550 }
+header a svg { height: 12px; width: 12px; transition: transform .2s }
+header a:hover svg { transform: translate(1px,-1px) }
+.check {
+  margin: 0 16px 5px;
+  padding: 12px 12px 12px 14px;
+  background: var(--panel);
+  border-radius: 11px;
+}
+.check [role=status] { min-width: 0 }
+.check strong { letter-spacing: -.02em; font-size: 14px }
+.check p { font-size: 11.5px; font-variant-numeric: tabular-nums; margin-top: 2px }
+#check, #libraryRun {
+  justify-content: center;
+  flex: none;
+  color: #13180c;
+  background: var(--lime);
+  border-radius: 8px;
+  width: 117px;
+  height: 35px;
+  font-weight: 660;
+  letter-spacing: -.01em;
+}
+#check:enabled:hover, #libraryRun:enabled:hover { background: #c4ff81; transform: translateY(-1px) }
+#check:disabled, #libraryRun:disabled { background: #35363a; color: var(--text) }
+#check[aria-busy="true"], #libraryRun[aria-busy="true"] { opacity: 1 }
+#check svg { transition: transform .4s }
+#check:enabled:hover svg { transform: rotate(90deg) }
+#check[aria-busy="true"] svg { animation: spin 1.5s linear infinite }
+.error { color: #ffb4a1; padding: 7px 18px; font-size: 12px }
+.error button { font-weight: 650; text-decoration: underline; text-underline-offset: 2px }
+nav { gap: 20px; padding: 0 18px; border-bottom: 1px solid var(--line) }
+nav button { position: relative; font-weight: 620; color: var(--sub); height: 38px }
+nav button[aria-pressed=true], nav button:hover { color: var(--text) }
+nav button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+nav button[aria-pressed=true]::after { transform: scaleX(1) }
+main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin }
+main > div { padding: 0 18px 15px; animation: appear .18s ease-out }
+h2 { font-size: 15px; letter-spacing: -.028em; font-weight: 680; margin: 14px 0 5px }
+#auto h2 svg { color: var(--lime) }
+#auto > .line:first-child { margin: 10px 0 4px }
+#auto h2 { margin: 0 }
+#frequency, .claimRow a, .approval {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 540;
+  line-height: 25px;
+  white-space: nowrap;
+}
+#frequency, .claimRow a:hover, .approval:hover { color: var(--lime) }
+#frequency:hover, .claimRow a:hover, .approval:hover { text-decoration: underline; text-underline-offset: 3px }
+.claimRow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto 55px 32px;
+  column-gap: 12px;
+  align-items: center;
+}
+.claimRow label { grid-area: 1 / 1; cursor: pointer; font-weight: 520; line-height: 35px }
+.claimRow .store { grid-area: 1 / 4 }
+.claimRow a { grid-area: 1 / 3; text-align: right }
+.claimRow .approval { grid-area: 1 / 2; text-decoration: underline; text-underline-offset: 3px }
+#scheduleInfo { margin: 8px 0 12px }
+section > p { margin: 0 0 6px }
+.store {
+  padding: 0 8px;
+  margin: 0 -8px;
+  height: 35px;
+  width: calc(100% + 16px);
+  font-weight: 520;
+  border-radius: 6px;
+}
+.store:enabled:hover, a.entry:hover, select:enabled:hover { background: var(--panel) }
+.store i {
+  width: 32px;
+  height: 19px;
+  border-radius: 20px;
+  background: #414249;
+  padding: 3px;
+  transition: background-color .2s;
+}
+.store i::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: #eeeef0;
+  border-radius: 50%;
+  transition: transform .22s cubic-bezier(.2,.7,.35,1.25), background-color .18s;
+}
+.store[aria-checked=true] i { background: var(--lime) }
+.store[aria-checked=true] i::before { background: var(--base); transform: translateX(13px) }
+#library .line { margin: 14px 0 5px }
+#library h2 { margin: 0 }
+#library small { color: var(--sub); font-size: 11px; font-weight: 450; font-variant-numeric: tabular-nums }
+#libraryStores { margin: 8px 0 }
+.libraryRow { display: flex; align-items: center; gap: 18px }
+.libraryRow .store { height: auto; min-height: 36px; padding-block: 5px; text-align: left }
+.libraryRow .store i { flex: none }
+.libraryRow small { display: block; margin-top: 1px }
+#library small[data-status="error"] { color: #ffb4a1 }
+#library small:is([data-status="review"], [data-status="partial"], [data-status="sign-in"]) { color: #ffcf8a }
+#librarySettings, .libraryRow a, .libraryRow .retryImport {
+  flex: none;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+#librarySettings { margin-top: 8px }
+#librarySettings:hover, .libraryRow a:hover, .retryImport:hover { text-decoration: underline }
+#libraryRun { width: 100% }
+#libraryProgress:not(:empty) { margin-top: 6px; text-align: center; overflow-wrap: anywhere }
+.fields {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+  padding: 17px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+}
+.fields label { min-width: 0 }
+#syncInfo { margin: 4px 0 6px }
+select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #383a41;
+  margin-top: 5px;
+  padding: 0 10px;
+  color: var(--text);
+  background-color: #141519;
+  font-size: 13px;
+  font-weight: 530;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+  transition: background-color .16s, border-color .16s;
+}
+select:enabled:hover { border-color: #666871 }
+/* Retain the platform picker and keyboard behavior on browsers without customizable selects. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select, ::picker(select) { appearance: base-select }
+  select { align-items: center; gap: 6px; letter-spacing: -.018em; white-space: nowrap; overflow: hidden }
+  select::picker-icon {
+    content: "";
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    margin: -3px 2px 0 auto;
+    border: solid var(--sub);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  select:enabled:open { border-color: var(--lime) }
+  select:open::picker-icon { border-color: var(--lime); transform: translateY(3px) rotate(225deg) }
+  ::picker(select) {
+    max-block-size: min(185px, 46vh);
+    max-inline-size: 192px;
+    padding: 4px;
+    margin-block: 4px;
+    color: var(--text);
+    background: #202126;
+    border-radius: 9px;
+    border: 1px solid #3a3b42;
+    box-shadow: 0 8px 22px #0007;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #55565f transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    select::picker-icon { transition: transform .18s, border-color .18s }
+    ::picker(select) { animation: appear .15s ease-out }
+  }
+  option {
+    padding: 7px 8px;
+    border-radius: 5px;
+    gap: 6px;
+    font-weight: 500;
+    white-space: normal;
+    transition: background-color .14s;
+  }
+  option::checkmark { order: 1; margin-inline-start: auto }
+  option:checked { color: var(--lime); font-weight: 610 }
+  option:hover, option:focus-visible { background: #ffffff12 }
+  option:checked:is(:hover, :focus-visible) { background: #b1f75d14 }
+  option:focus-visible { outline-offset: -2px }
+}
+#autoTime { margin: 6px 10px 8px; color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums }
+#empty { text-align: center; padding: 40px 0 26px }
+ul { padding: 0; list-style: none }
+li { padding: 4px 0 }
+li + li { border-top: 1px solid var(--line) }
+.entry {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 9px 8px;
+  margin: 0 -8px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  gap: 4px;
+}
+.line strong { letter-spacing: -.01em; font-weight: 610 }
+.line span { white-space: nowrap; font-weight: 580; font-size: 12px; color: var(--sub) }
+.entry .claimed { color: var(--lime) }
+.entry .review { color: #ffcf8a }
+.entry .failed { color: #ffb4a1 }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes appear { from { opacity: 0; transform: translateY(3px) } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important }
+}
+#epicSettings, #gogSettings { margin-top: 14px; }
+#epicInfo a { color: inherit; text-underline-offset: 2px; }
+
+#activity .checkOne { margin: 0 0 10px 10px; color: var(--lime); font-size: 12px; font-weight: 600; }
+#activity .checkOne:hover { transform: translateX(2px); text-decoration: underline; }
+#next { max-width: 197px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+
+#steamInfo { line-height: 1.45 }
+#steamInfo a { color: inherit; text-decoration: underline; text-underline-offset: 2px }
+#steamStatus { gap: 8px; min-height: 27px }
+#steamResult { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--sub) }
+#steamCheck { color: var(--lime); font-size: 12px; font-weight: 600; flex: none; padding-block: 5px }
+#steamCheck:hover { text-decoration: underline; text-underline-offset: 3px }
+
+/* A new install opens the same controls in a tab that survives store sign-in. */
+.tabOnly { display: none }
+.setupTab {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #090a0c;
+}
+.setupTab body {
+  width: min(500px, 100vw - 32px);
+  height: clamp(400px, 100dvh - 48px, 784px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--base);
+  box-shadow: 0 18px 64px #0006;
+  overflow: hidden;
+}
+.setupTab .tabOnly { display: flex; align-items: center }
+.setupTab header { padding: 19px 22px 17px 18px }
+.setupTab .installed {
+  margin-left: 6px;
+  gap: 4px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: normal;
+}
+.installed svg { width: 13px; height: 13px; stroke-width: 2.1 }
+.setupTab .check { margin-inline: 20px; padding: 14px 15px }
+.setupTab #status { font-size: 16px; letter-spacing: -.035em }
+.setupTab #next { max-width: min(272px, 100vw - 236px); margin-top: 3px }
+.setupTab nav { padding-inline: 23px; gap: 26px }
+.setupTab nav button { height: 43px }
+.setupTab main > div { padding-inline: 23px }
+.setupTab #setup { min-height: 2.84em; line-height: 1.42 }
+.setupTab .claimRow label { line-height: 39px }
+.setupTab .claimRow a { color: var(--lime) }
+.setupTab #review { border-top: 1px solid var(--line); margin-top: 14px }
+.setupTab footer {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 22px;
+  border-top: 1px solid var(--line);
+}
+footer p { line-height: 1.45 }
+footer b { color: var(--text); font-weight: 550 }
+#closeSetup {
+  padding: 10px 17px;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid #393c42;
+  border-radius: 9px;
+  font-weight: 570;
+}
+#closeSetup:hover { border-color: var(--lime) }
+@media (max-width: 430px) {
+  .setupTab body { width: 100vw; height: max(400px, 100dvh); border: 0; border-radius: 0 }
+  .setupTab .check { margin-inline: 10px; padding: 12px }
+  .setupTab nav { justify-content: space-between; gap: 5px }
+  .setupTab header, .setupTab nav, .setupTab main > div, .setupTab footer { padding-inline: 14px }
+  .setupTab .claimRow { column-gap: 7px }
+  .setupTab .claimRow label { line-height: 1.3 }
+  .setupTab #next { max-width: calc(100vw - 172px) }
+  .setupTab .installed { margin-left: 0 }
+  #closeSetup { padding-inline: 10px }
+}

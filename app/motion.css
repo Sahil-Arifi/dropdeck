@@ -1,0 +1,410 @@
+:root {
+  --glide: cubic-bezier(0.2, 0.78, 0.23, 1);
+  --snap: cubic-bezier(0.25, 1.5, 0.48, 1);
+  --quick: 160ms;
+}
+
+/* Keep one selection bar as the labels, font and responsive gaps change. */
+nav {
+  position: relative;
+}
+nav [aria-current]::after {
+  content: none;
+}
+nav::after,
+nav button::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  width: var(--tab-width);
+  border-radius: 3px 3px 0 0;
+  background: var(--lime);
+  transform: translateX(var(--tab-left));
+  transition: transform 320ms var(--glide), width 300ms var(--glide);
+  pointer-events: none;
+}
+nav button::before {
+  width: 100%;
+  background: #ffffff4a;
+  transform: scaleX(0);
+  transition-duration: 190ms;
+}
+nav button:focus-visible {
+  outline-offset: -2px;
+}
+.storeTabs .chip:focus-visible {
+  outline-offset: -3px;
+  outline-color: currentColor;
+}
+.search,
+select,
+button,
+a {
+  transition:
+    color var(--quick),
+    background-color var(--quick),
+    border-color var(--quick),
+    box-shadow var(--quick),
+    opacity var(--quick),
+    scale 220ms var(--snap),
+    translate 220ms var(--glide);
+}
+.search:focus-within {
+  color: var(--lime);
+  border-color: #b1f75d80;
+  box-shadow: 0 0 0 3px #b1f75d0e;
+  background-color: #202226;
+}
+.select:focus-within svg {
+  color: var(--lime);
+}
+.select svg {
+  transform: none;
+  translate: 0 -50%;
+}
+.select svg,
+:is(.text, .primary, .soft, .circle, .icon, .chip, .search) svg,
+.chip .storemark,
+.brand img,
+.avatar img,
+.logoBg,
+.check input {
+  transition:
+    translate 220ms var(--glide),
+    scale 240ms var(--snap),
+    rotate 280ms var(--glide),
+    fill-opacity 170ms,
+    filter var(--quick),
+    color var(--quick),
+    background-color var(--quick);
+}
+.views .icon {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.views .icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #24252a;
+  opacity: 0;
+  scale: 0.76;
+  z-index: -1;
+  transition: opacity var(--quick), scale 240ms var(--snap);
+}
+.views [aria-pressed="true"]::after {
+  opacity: 1;
+  scale: 1;
+}
+.save.selected {
+  border-color: #b1f75d55;
+}
+.save.selected svg {
+  scale: 1.1;
+}
+.game h3 button:focus-visible {
+  outline: none;
+}
+.game h3 button:focus-visible::after {
+  outline-offset: 4px;
+}
+.game:has(h3 button:focus-visible) h3,
+.offerRow:focus-within .offerName,
+.saleRow:focus-within .eventName h3 {
+  color: var(--lime);
+}
+.cover,
+.cover::after,
+.meta,
+.logoBg .storemark,
+.alertRow span,
+.offerRow,
+.saleRow,
+.list .game {
+  transition:
+    color var(--quick),
+    box-shadow 240ms,
+    background-color var(--quick),
+    scale var(--quick),
+    translate 280ms var(--glide);
+}
+.game:has(h3 button:hover) .art {
+  transform: none;
+}
+.billboard.leaving {
+  position: absolute;
+  inset-inline-start: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.panorama.leaving {
+  z-index: -2;
+  opacity: 0;
+  visibility: hidden;
+}
+.slideStatus {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.spotlight {
+  touch-action: pan-y pinch-zoom;
+  --step: 1;
+}
+.spotlight[data-direction="back"] {
+  --step: -1;
+}
+
+/* Pointer effects stay off touchscreens, where hover can stick after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  nav button:not([aria-current]):hover::before {
+    transform: scaleX(1);
+  }
+  .circle:hover,
+  .soft:hover {
+    border-color: #ffffff55;
+  }
+  .search:hover:not(:focus-within) {
+    background-color: #202125;
+    border-color: #ffffff24;
+  }
+  .select:hover svg,
+  .check:has(input:enabled):hover,
+  .account a:hover,
+  .billboard h1 button:hover,
+  .offerRow:hover .offerName {
+    color: var(--lime);
+  }
+  .game:has(h3 button:hover) .cover::after {
+    box-shadow: inset 0 0 0 1px #ffffff61;
+  }
+  .game:has(h3 button:hover) .meta {
+    color: #d2d3d9;
+  }
+  .saleRow:hover .logoBg,
+  .price:hover {
+    background-color: var(--hover);
+  }
+  .price:hover {
+    border-radius: 4px;
+    box-shadow: 0 0 0 4px var(--hover);
+  }
+  :is(.offerRow, .saleRow, .list .game):hover {
+    background-color: #ffffff05;
+    box-shadow: 9px 0 #ffffff05, -9px 0 #ffffff05;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search:focus-within > svg,
+  .chip[aria-pressed="true"] .storemark {
+    scale: 1.08;
+  }
+  .select select:open + svg {
+    rotate: 180deg;
+  }
+  :is(.primary, .soft, .chip, .text, .icon, .circle, .brand, .avatar, .price):not(:disabled):active,
+  .check:active input:enabled {
+    scale: 0.95;
+    transition-duration: 70ms;
+  }
+  :is(.save, .views .icon, .chip):active :is(svg, img) {
+    scale: 0.72;
+    transition-duration: 65ms;
+  }
+  .game:has(h3 button:active) .cover {
+    scale: 0.982;
+  }
+
+
+  /* Keep the old image opaque under the dissolve to avoid a dark flash. */
+  .panorama { animation: none; }
+  .spotlight[data-changing] .panorama.leaving {
+    opacity: 1;
+    visibility: visible;
+  }
+  .spotlight[data-changing] .panorama:not(.leaving) { opacity: 0; }
+  .spotlight[data-changing] .panorama:not(.leaving):has(.art[data-loaded], .noart) {
+    animation: artwork-in 1.45s cubic-bezier(.4,0,.2,1) both;
+  }
+  .spotlight[data-changing]:has(.panorama:not(.leaving) :is(.art[data-loaded], .noart)) .panorama.leaving {
+    animation: retire-art 1.45s steps(1,end) both;
+  }
+  .billboard.leaving {
+    animation: retire-copy .42s ease-in both;
+  }
+  .billboard:not(.leaving) > * {
+    animation: slide-copy .82s cubic-bezier(.22,.65,.25,1) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+  .spotlight[data-changing] { --delay: 320ms; }
+  .billboard:not(.leaving) h1 { animation-delay: calc(var(--delay, 0ms) + 38ms); }
+  .billboard:not(.leaving) .offerline { animation-delay: calc(var(--delay, 0ms) + 70ms); }
+  .billboard:not(.leaving) .actions { animation-delay: calc(var(--delay, 0ms) + 100ms); }
+
+  /* Key each entrance to the inserted elements, not the page's refresh timer. */
+  .sub > .sectionTitle,
+  .calendar > .sectionTitle,
+  .browse > .sectionTitle,
+  .toolbar,
+  .filterbar,
+  .game,
+  .saleRow,
+  .offerRow,
+  .alertRow,
+  .market,
+  .empty,
+  .warning,
+  .note {
+    animation: arrive 300ms var(--glide) backwards;
+  }
+  .list .game {
+    animation-name: row-in;
+  }
+  :is(.game, .saleRow, .offerRow, .alertRow):nth-child(2) {
+    animation-delay: 32ms;
+  }
+  :is(.game, .saleRow, .offerRow, .alertRow):nth-child(3) {
+    animation-delay: 58ms;
+  }
+  :is(.game, .saleRow, .offerRow, .alertRow):nth-child(n + 4) {
+    animation-delay: 80ms;
+  }
+  .cover .art[data-loaded],
+  .detailArt .art[data-loaded] {
+    animation: artwork-in 240ms ease-out;
+  }
+  .alertBtn i,
+  .search :is(kbd, button),
+  .reset,
+  .filterbar .icon,
+  .offerName b {
+    animation: appear 230ms var(--snap);
+  }
+  .toast {
+    animation: arrive 250ms var(--glide), depart 180ms 3020ms ease-in forwards;
+  }
+  dialog[open] {
+    animation: panel-in 250ms var(--glide);
+  }
+  dialog[open]::backdrop {
+    animation: artwork-in 210ms ease-out;
+  }
+  dialog[data-closing] {
+    animation: panel-out 150ms ease-in forwards;
+    pointer-events: none;
+  }
+  dialog[data-closing]::backdrop {
+    animation: artwork-out 150ms ease-in forwards;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand:hover img {
+    rotate: -8deg;
+    scale: 1.1;
+  }
+  .avatar:hover img,
+  .check:hover input:enabled {
+    scale: 1.075;
+  }
+  .alertBtn:hover svg {
+    transform-origin: 50% 16%;
+    animation: ring 500ms ease-out;
+  }
+  .save:hover svg,
+  .chip:not([aria-pressed="true"]):hover img {
+    translate: 0 -2px;
+  }
+  .primary:hover svg {
+    rotate: -7deg;
+    scale: 1.1;
+  }
+  .slideControl .circle:nth-last-child(2):hover svg {
+    translate: -3px 0;
+  }
+  .slideControl .circle:last-child:hover svg,
+  .alertRow:hover span {
+    translate: 3px 0;
+  }
+  .close:hover svg,
+  .reset:hover svg,
+  .search .icon:hover svg {
+    rotate: 90deg;
+  }
+  .more button:hover svg,
+  .extra:hover svg {
+    translate: 0 2px;
+  }
+  .market a:hover svg {
+    translate: 2px -2px;
+  }
+  .filterbar .icon:hover svg,
+  .form + .actions .text:hover svg {
+    rotate: -65deg;
+  }
+  footer button:hover svg {
+    rotate: 100deg;
+  }
+  .grid .game:has(h3 button:hover) .cover {
+    translate: 0 -4px;
+  }
+  .game:has(h3 button:hover) .art {
+    transform: scale(1.045);
+  }
+  .saleRow:hover .storemark {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes ring {
+  20% { rotate: 15deg; }
+  40% { rotate: -12deg; }
+  60% { rotate: 7deg; }
+  80% { rotate: -4deg; }
+}
+@keyframes artwork-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes retire-art {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes retire-copy {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: hidden; opacity: 0; transform: translateX(calc(var(--step) * -7px)); }
+}
+@keyframes slide-copy {
+  from { opacity: 0; transform: translateX(calc(var(--step) * 10px)); }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-9px); }
+}
+@keyframes depart {
+  to { opacity: 0; transform: translateY(6px); }
+}
+@keyframes appear {
+  from { opacity: 0; scale: 0.74; }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.982); }
+}
+@keyframes panel-out {
+  to { opacity: 0; transform: translateY(8px) scale(0.992); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop {
+    animation: none;
+  }
+}
