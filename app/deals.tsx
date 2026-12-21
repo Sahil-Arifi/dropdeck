@@ -540,7 +540,7 @@ export function Calendar({ now }: { now: number }) {
                   {left(i ? s.startsAt : s.endsAt, now)}
                 </div>
                 <button
-                  aria-label={"Add " + s.store + " " + s.title + " to calendar"}
+                  aria-label={"Add to calendar – " + s.store + " " + s.title}
                   title="Download calendar reminder"
                   className="soft"
                   onClick={() => download(s)}

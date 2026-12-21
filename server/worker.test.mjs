@@ -283,7 +283,7 @@ test("install button requires Dropdeck's public listing and caches a single shar
   assert.equal((await get("?id=other")).status, 400);
   assert.equal((await get("", "POST")).status, 405);
   assert.equal(hits, 0);
-  const html = '<title>Dropdeck · Auto-claim - Chrome Web Store</title><meta property="og:url" content="' + root + 'dropdeck-auto-claim/' + id + '">';
+  const html = '<title>Dropdeck · Auto-claim - Chrome Web Store</title><meta property="og:url" content="' + root + 'dropdeck-%C2%B7-auto-claim/' + id + '">';
   for (const sample of [null, '<title>Chrome Web Store</title>', html.replace(id, "a".repeat(32)),
     html.replace("Dropdeck","Another"), html]) {
     stored.clear();

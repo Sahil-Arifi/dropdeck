@@ -2,7 +2,7 @@ const id = "nbjmggkglanmfdkbadebglpcpodcclkp";
 const url = "https://chromewebstore.google.com/detail/" + id + "?hl=en";
 
 // Unpublished items also return HTTP 200. Only show an install button when
-// Google's public page identifies this exact extension and its publisher title.
+// Google's public page identifies this exact extension and its title.
 async function available() {
   try {
     const response = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(4500) });
@@ -12,7 +12,7 @@ async function available() {
     if (!meta || !/<title>Dropdeck\b[^<]*Chrome Web Store<\/title>/i.test(html)) return false;
     const page = new URL(meta);
     return page.origin === "https://chromewebstore.google.com" &&
-      /^\/detail\/[\w-]+\/[a-p]{32}$/.test(page.pathname) && page.pathname.endsWith("/" + id);
+      /^\/detail\/[^/]+\/[a-p]{32}$/.test(page.pathname) && page.pathname.endsWith("/" + id);
   } catch {
     return false;
   }

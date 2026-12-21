@@ -349,7 +349,7 @@ test("sales, store picker, all reminder controls, header and credit links", asyn
     };
   });
   for (const item of current) {
-    const name = "Add " + item.store + " " + item.title + " to calendar";
+    const name = "Add to calendar – " + item.store + " " + item.title;
     const row = calendar.locator(".saleRow").filter({has:button(page, name)});
     const link = Date.parse(item.startsAt) > +now ? item.source : item.url;
     assert.equal(await role(row, "link", item.title).getAttribute("href"), link);

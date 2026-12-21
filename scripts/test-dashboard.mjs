@@ -184,7 +184,7 @@ async function calendarAndBookmarks(page) {
   assert.equal(await calendar.getByText("Winter Sale").count(), 0, "Expired sales should disappear");
   const [file] = await Promise.all([
     page.waitForEvent("download"),
-    button(calendar, "Add Steam Shop Keeper Fest to calendar").click(),
+    button(calendar, "Add to calendar – Steam Shop Keeper Fest").click(),
   ]);
   assert.equal(file.suggestedFilename(), "Steam Shop Keeper Fest.ics");
   const reminder = await readFile(await file.path(), "utf8");

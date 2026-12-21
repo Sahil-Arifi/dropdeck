@@ -162,7 +162,7 @@ export function Header({
     <header>
       <div className={"container top " + (search ? "searching" : "")}>
         <button className="brand" aria-label="Dropdeck" onClick={() => navigate("Discover")}>
-          <img width="34" height="31" alt="" src="/favicon.svg" />
+          <img width="34" height="31" alt="" src="/favicon.svg?v=2" />
           <span>Dropdeck</span>
         </button>
         <nav ref={nav} aria-label="Main">
@@ -243,7 +243,7 @@ export function Header({
             <img width="20" height="20" src="/github.svg" alt=""/>
           </a>
           <button onClick={profile} aria-label="Accounts and settings" className="avatar">
-            <img width="36" height="36" alt="" src="/avatar.svg" />
+            <img width="36" height="36" alt="" src="/avatar.svg?v=2" />
           </button>
         </div>
       </div>
