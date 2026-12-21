@@ -58,4 +58,4 @@ The development server uses local browser storage. The packaged companion connec
 
 Dropdeck’s original code is available under the [MIT License](LICENSE). Third-party fonts, artwork, datasets and trademarks retain their respective rights and licenses. See the [credits](docs/DEVELOPMENT.md#catalog-and-artwork).
 
-If Dropdeck helped you find your next game, you can [buy me a coffee](https://buymeacoffee.com/warbyfun).
+If Dropdeck helped you find your next game, you can [buy me a coffee](https://buymeacoffee.com/sahilszn).

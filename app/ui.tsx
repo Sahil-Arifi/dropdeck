@@ -234,7 +234,7 @@ export function Header({
             <Bell size={22} />
             {unread && <i />}
           </button>
-          <a className="coffeeLink" href="https://buymeacoffee.com/warbyfun"
+          <a className="coffeeLink" href="https://buymeacoffee.com/sahilszn"
             target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee">
             <Coffee size={17} aria-hidden="true"/><span>Buy me a coffee</span>
           </a>

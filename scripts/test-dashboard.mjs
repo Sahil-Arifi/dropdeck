@@ -372,7 +372,7 @@ async function mobileLayout(page) {
 async function headerLinks(page) {
   const links = [
     ["Dropdeck on GitHub", "https://github.com/Sahil-Arifi/dropdeck"],
-    ["Buy me a coffee", "https://buymeacoffee.com/warbyfun"],
+    ["Buy me a coffee", "https://buymeacoffee.com/sahilszn"],
   ];
   for (const [label, url] of links) {
     const item = role(page, "link", label);
