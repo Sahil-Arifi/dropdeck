@@ -1,6 +1,6 @@
 # Developing Dropdeck
 
-[Overview](../README.md) · [Setup](../SETUP.md) · [Privacy](../PRIVACY.md) · [Dashboard](https://games.dropdeck-app.workers.dev/)
+[Overview](../README.md) · [Setup](../SETUP.md) · [Privacy](../PRIVACY.md) · [Dashboard](https://dropdeckapp.pages.dev/)
 
 ## Run locally
 
@@ -40,15 +40,19 @@ This type-checks and builds the app, packages the companion, bundles the Worker 
 | Command | Scope |
 | --- | --- |
 | `npm test` | API, store parsing, library, sign-in, scheduling, caching and rate limits. |
+| `npm run test:links` | Documentation, extension files, marketplace links, sale reminders and public metadata. |
 | `npm run test:companion` | Popup controls, consent, imports, page handling and scheduled checks. |
 | `npm run test:onboarding` | Install guide, package download, setup recovery and version status. |
 | `npm run test:dashboard` | Discover, library, calendar, keyboard controls and responsive layouts. |
+| `npm run test:controls` | Desktop and mobile controls, account actions, menus, downloads and failure recovery. |
 | `npm run test:prices` | Offer ranking, price parity, delivery filters, pagination and retries. |
 | `npm run verify:live` | Read-only comparison of the current build against the deployed assets, headers and US feeds. |
 
 Run `npm run bundle` first when testing dashboard changes individually. `npm run companion` builds the ZIP from an [explicit file list](../scripts/companion.mjs). Development and production builds run this step automatically. Keep the package version in [manifest.json](../companion/manifest.json) aligned with the setup instructions.
 
 ## Cloudflare deployment
+
+The public shortcuts [dropdeckapp.pages.dev](https://dropdeckapp.pages.dev/) and [dropdeckapp.pages.dev/setup](https://dropdeckapp.pages.dev/setup) use [two static redirects](../cloudflare/shortcut/_redirects) on Cloudflare Pages. The application, Steam sign-in and extension use the same [Workers origin](https://games.dropdeck-app.workers.dev/) so existing browser storage and site permissions still work. Deploy the shortcut directory separately only when changing these destinations.
 
 1. Run `npm run test:release`. The [bundler](../scripts/bundle.mjs) produces the Worker module and a separate list of public files. Publish only the intended assets.
 2. For a new deployment, apply [schema.sql](../cloudflare/schema.sql) to D1 and bind it as `DB`. Set `DROPDECK_SIGNING_KEY` as an encrypted Worker secret generated from 32 random bytes encoded as hex. Preserve both bindings on updates. Rotating the key invalidates current sign-ins.

@@ -252,3 +252,48 @@ test("rate limits apply to API calls before store or account access, never to st
   assert.deepEqual(keys,["/api/deals:192.0.2.1","/api/library:192.0.2.1"]);
   assert.equal(upstream.length,0);
 });
+
+test("install button requires Dropdeck's public listing and caches a single shared answer", async t => {
+  const id = "nbjmggkglanmfdkbadebglpcpodcclkp";
+  const root = "https://chromewebstore.google.com/detail/";
+  const path = "/api/extension";
+  const stored = new Map();
+  const cache = globalThis.caches;
+  globalThis.caches = { default: {
+    async match(key) { return stored.get(key.url)?.clone(); },
+    async put(key, value) { stored.set(key.url, value); }
+  }};
+  t.after(() => { if (cache === undefined) delete globalThis.caches; else globalThis.caches = cache; });
+  let upstream, hits = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    hits++;
+    assert.equal(url, root + id + "?hl=en");
+    assert.equal(options.credentials, "omit");
+    assert.equal(options.headers, undefined);
+    if (upstream === null) throw Error("offline");
+    return new Response(upstream, { headers: { "Content-Type": "text/html; charset=UTF-8" } });
+  });
+  const get = async (suffix = "", method = "GET") => {
+    const writes = [];
+    const res = await worker.fetch(new Request(origin + path + suffix, { method, headers: { Cookie:"local=1" } }),
+      {}, { waitUntil(p) { writes.push(p); } });
+    await Promise.all(writes);
+    return res;
+  };
+  assert.equal((await get("?id=other")).status, 400);
+  assert.equal((await get("", "POST")).status, 405);
+  assert.equal(hits, 0);
+  const html = '<title>Dropdeck · Auto-claim - Chrome Web Store</title><meta property="og:url" content="' + root + 'dropdeck-auto-claim/' + id + '">';
+  for (const sample of [null, '<title>Chrome Web Store</title>', html.replace(id, "a".repeat(32)),
+    html.replace("Dropdeck","Another"), html]) {
+    stored.clear();
+    upstream = sample;
+    const previousHits = hits;
+    const expected = {available: sample === html};
+    const result = await get();
+    assert.deepEqual(await result.json(), expected);
+    assert.match(result.headers.get("Cache-Control"), /public, max-age=300/);
+    assert.deepEqual(await (await get()).json(), expected);
+    assert.equal(hits, previousHits + 1);
+  }
+});

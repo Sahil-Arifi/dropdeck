@@ -3,18 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d0e10" />
+    <meta name="theme-color" content="#001233" />
     <meta
       name="description"
-      content="Find free PC games, compare store and key prices, and track upcoming sales."
+      content="Find free-to-keep PC games on Steam, Epic Games, GOG and more. Compare prices, track upcoming sales and set up optional automatic claims with Dropdeck."
     />
+    <link rel="canonical" href="https://games.dropdeck-app.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dropdeck" />
+    <meta property="og:title" content="Dropdeck — Free PC games, deals &amp; automatic claims" />
+    <meta property="og:description" content="See which games are free to keep, compare prices and check the next store sales." />
+    <meta property="og:url" content="https://games.dropdeck-app.workers.dev/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Dropdeck",
+        "alternateName": "Dropdeck App",
+        "url": "https://games.dropdeck-app.workers.dev/",
+        "sameAs": "https://github.com/Sahil-Arifi/dropdeck"
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Dropdeck — Free games &amp; deals</title>
+    <title>Dropdeck — Free PC games, deals &amp; automatic claims</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Dropdeck</h1>
+        <p>Find free-to-keep games, compare PC game prices and track upcoming sales.</p>
+        <p>Enable JavaScript to load live offers, or read the
+          <a href="https://github.com/Sahil-Arifi/dropdeck/blob/main/SETUP.md">auto-claim setup guide</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/app/main.tsx"></script>
   </body>
 </html>

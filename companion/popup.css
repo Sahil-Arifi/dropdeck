@@ -1,11 +1,20 @@
 :root {
   color-scheme: dark;
-  --base: #0d0e10;
-  --line: #2c2d32;
-  --panel: #191a1e;
-  --text: #f7f7f8;
-  --sub: #a4a5ae;
-  --lime: #b1f75d;
+  --base: #001233;
+  --panel: #001845;
+  --raised: #002855;
+  --selected: #023e7d;
+  --action-hover: #0353a4;
+  --action: #0466c8;
+  --line: #33415c;
+  --control: #5c677d;
+  --dim: #7d8597;
+  --sub: #979dac;
+  --text: #fff;
+  /* A lighter tint keeps small links readable on dark surfaces. */
+  --link: color-mix(in srgb, var(--action) 34%, var(--text));
+  accent-color: var(--action);
+  scrollbar-color: var(--control) transparent;
   background: var(--base);
   color: var(--text);
   font: 13px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -26,8 +35,9 @@ button, a, select {
   padding: 0;
   transition: background-color .16s, color .16s, opacity .16s, transform .16s;
 }
-:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
-:disabled { cursor: default; opacity: .6 }
+::selection { color: var(--text); background: var(--action) }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px }
+:disabled { cursor: default; color: var(--dim) }
 a:hover { color: var(--text) }
 button:active:enabled, a:active { transform: scale(.98) }
 svg {
@@ -65,21 +75,21 @@ header a:hover svg { transform: translate(1px,-1px) }
 #check, #libraryRun {
   justify-content: center;
   flex: none;
-  color: #13180c;
-  background: var(--lime);
+  color: var(--text);
+  background: var(--action);
   border-radius: 8px;
   width: 117px;
   height: 35px;
   font-weight: 660;
   letter-spacing: -.01em;
 }
-#check:enabled:hover, #libraryRun:enabled:hover { background: #c4ff81; transform: translateY(-1px) }
-#check:disabled, #libraryRun:disabled { background: #35363a; color: var(--text) }
-#check[aria-busy="true"], #libraryRun[aria-busy="true"] { opacity: 1 }
+#check:enabled:hover, #libraryRun:enabled:hover { background: var(--action-hover); transform: translateY(-1px) }
+#check:disabled, #libraryRun:disabled { color: var(--dim); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line) }
+#check[aria-busy="true"], #libraryRun[aria-busy="true"] { background: var(--selected); color: var(--text); box-shadow: none }
 #check svg { transition: transform .4s }
 #check:enabled:hover svg { transform: rotate(90deg) }
 #check[aria-busy="true"] svg { animation: spin 1.5s linear infinite }
-.error { color: #ffb4a1; padding: 7px 18px; font-size: 12px }
+.error { color: var(--text); background: var(--raised); padding: 7px 18px; font-size: 12px }
 .error button { font-weight: 650; text-decoration: underline; text-underline-offset: 2px }
 nav { gap: 20px; padding: 0 18px; border-bottom: 1px solid var(--line) }
 nav button { position: relative; font-weight: 620; color: var(--sub); height: 38px }
@@ -89,7 +99,7 @@ nav button::after {
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: var(--lime);
+  background: var(--action);
   transform: scaleX(0);
   transition: transform .2s;
 }
@@ -97,7 +107,7 @@ nav button[aria-pressed=true]::after { transform: scaleX(1) }
 main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin }
 main > div { padding: 0 18px 15px; animation: appear .18s ease-out }
 h2 { font-size: 15px; letter-spacing: -.028em; font-weight: 680; margin: 14px 0 5px }
-#auto h2 svg { color: var(--lime) }
+#auto h2 svg { color: var(--link) }
 #auto > .line:first-child { margin: 10px 0 4px }
 #auto h2 { margin: 0 }
 #frequency, .claimRow a, .approval {
@@ -107,7 +117,7 @@ h2 { font-size: 15px; letter-spacing: -.028em; font-weight: 680; margin: 14px 0 
   line-height: 25px;
   white-space: nowrap;
 }
-#frequency, .claimRow a:hover, .approval:hover { color: var(--lime) }
+#frequency:enabled, .claimRow a:hover, .approval:enabled:hover { color: var(--link) }
 #frequency:hover, .claimRow a:hover, .approval:hover { text-decoration: underline; text-underline-offset: 3px }
 .claimRow {
   display: grid;
@@ -129,12 +139,12 @@ section > p { margin: 0 0 6px }
   font-weight: 520;
   border-radius: 6px;
 }
-.store:enabled:hover, a.entry:hover, select:enabled:hover { background: var(--panel) }
+.store:enabled:hover, a.entry:hover, select:enabled:hover { background: var(--raised) }
 .store i {
   width: 32px;
   height: 19px;
   border-radius: 20px;
-  background: #414249;
+  background: var(--control);
   padding: 3px;
   transition: background-color .2s;
 }
@@ -143,12 +153,15 @@ section > p { margin: 0 0 6px }
   display: block;
   width: 13px;
   height: 13px;
-  background: #eeeef0;
+  background: var(--text);
   border-radius: 50%;
   transition: transform .22s cubic-bezier(.2,.7,.35,1.25), background-color .18s;
 }
-.store[aria-checked=true] i { background: var(--lime) }
-.store[aria-checked=true] i::before { background: var(--base); transform: translateX(13px) }
+.store[aria-checked=true] i { background: var(--action) }
+.store[aria-checked=true] i::before { transform: translateX(13px) }
+.store:enabled:hover i { box-shadow: 0 0 0 1px var(--link) }
+.store:disabled i { background: var(--line) }
+.store:disabled i::before { background: var(--dim) }
 #library .line { margin: 14px 0 5px }
 #library h2 { margin: 0 }
 #library small { color: var(--sub); font-size: 11px; font-weight: 450; font-variant-numeric: tabular-nums }
@@ -157,11 +170,11 @@ section > p { margin: 0 0 6px }
 .libraryRow .store { height: auto; min-height: 36px; padding-block: 5px; text-align: left }
 .libraryRow .store i { flex: none }
 .libraryRow small { display: block; margin-top: 1px }
-#library small[data-status="error"] { color: #ffb4a1 }
-#library small:is([data-status="review"], [data-status="partial"], [data-status="sign-in"]) { color: #ffcf8a }
+#library small[data-status="error"] { color: var(--text); font-weight: 650 }
+#library small:is([data-status="review"], [data-status="partial"], [data-status="sign-in"]) { color: var(--link) }
 #librarySettings, .libraryRow a, .libraryRow .retryImport {
   flex: none;
-  color: var(--lime);
+  color: var(--link);
   font-size: 12px;
   font-weight: 600;
   text-underline-offset: 3px;
@@ -183,18 +196,19 @@ section > p { margin: 0 0 6px }
 select {
   width: 100%;
   height: 36px;
-  border: 1px solid #383a41;
+  border: 1px solid var(--control);
   margin-top: 5px;
   padding: 0 10px;
   color: var(--text);
-  background-color: #141519;
+  background-color: var(--panel);
   font-size: 13px;
   font-weight: 530;
   border-radius: 7px;
   text-overflow: ellipsis;
   transition: background-color .16s, border-color .16s;
 }
-select:enabled:hover { border-color: #666871 }
+select:enabled:hover { border-color: var(--sub) }
+select:disabled { color: var(--dim) }
 /* Retain the platform picker and keyboard behavior on browsers without customizable selects. */
 @supports (appearance: base-select) and selector(::picker(select)) {
   select, ::picker(select) { appearance: base-select }
@@ -209,21 +223,21 @@ select:enabled:hover { border-color: #666871 }
     border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg);
   }
-  select:enabled:open { border-color: var(--lime) }
-  select:open::picker-icon { border-color: var(--lime); transform: translateY(3px) rotate(225deg) }
+  select:enabled:open { border-color: var(--link) }
+  select:open::picker-icon { border-color: var(--link); transform: translateY(3px) rotate(225deg) }
   ::picker(select) {
     max-block-size: min(185px, 46vh);
     max-inline-size: 192px;
     padding: 4px;
     margin-block: 4px;
     color: var(--text);
-    background: #202126;
+    background: var(--panel);
     border-radius: 9px;
-    border: 1px solid #3a3b42;
-    box-shadow: 0 8px 22px #0007;
+    border: 1px solid var(--control);
+    box-shadow: 0 8px 22px #001233b3;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #55565f transparent;
+    scrollbar-color: var(--control) transparent;
   }
   @media (prefers-reduced-motion: no-preference) {
     select::picker-icon { transition: transform .18s, border-color .18s }
@@ -238,9 +252,9 @@ select:enabled:hover { border-color: #666871 }
     transition: background-color .14s;
   }
   option::checkmark { order: 1; margin-inline-start: auto }
-  option:checked { color: var(--lime); font-weight: 610 }
-  option:hover, option:focus-visible { background: #ffffff12 }
-  option:checked:is(:hover, :focus-visible) { background: #b1f75d14 }
+  option:checked { background: var(--selected); color: var(--text); font-weight: 610 }
+  option:hover, option:focus-visible { background: var(--raised) }
+  option:checked:is(:hover, :focus-visible) { background: var(--action-hover) }
   option:focus-visible { outline-offset: -2px }
 }
 #autoTime { margin: 6px 10px 8px; color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums }
@@ -259,27 +273,27 @@ li + li { border-top: 1px solid var(--line) }
 }
 .line strong { letter-spacing: -.01em; font-weight: 610 }
 .line span { white-space: nowrap; font-weight: 580; font-size: 12px; color: var(--sub) }
-.entry .claimed { color: var(--lime) }
-.entry .review { color: #ffcf8a }
-.entry .failed { color: #ffb4a1 }
+.entry .claimed { color: var(--link) }
+.entry .review, .entry .failed { color: var(--text); font-weight: 650 }
 @keyframes spin { to { transform: rotate(360deg) } }
 @keyframes appear { from { opacity: 0; transform: translateY(3px) } }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important }
 }
-#epicSettings, #gogSettings { margin-top: 14px; }
-#epicInfo a { color: inherit; text-underline-offset: 2px; }
+#epicSettings, #gogSettings, #partnerSettings { margin-top: 14px }
+#epicInfo a, #steamInfo a { color: var(--link); text-decoration: underline; text-underline-offset: 2px }
+#epicInfo a:hover, #steamInfo a:hover { color: var(--text) }
 
-#activity .checkOne { margin: 0 0 10px 10px; color: var(--lime); font-size: 12px; font-weight: 600; }
+#activity .checkOne { margin: 0 0 10px 10px; color: var(--link); font-size: 12px; font-weight: 600; }
 #activity .checkOne:hover { transform: translateX(2px); text-decoration: underline; }
 #next { max-width: 197px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 
 #steamInfo { line-height: 1.45 }
-#steamInfo a { color: inherit; text-decoration: underline; text-underline-offset: 2px }
 #steamStatus { gap: 8px; min-height: 27px }
 #steamResult { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--sub) }
-#steamCheck { color: var(--lime); font-size: 12px; font-weight: 600; flex: none; padding-block: 5px }
+#steamCheck { color: var(--link); font-size: 12px; font-weight: 600; flex: none; padding-block: 5px }
 #steamCheck:hover { text-decoration: underline; text-underline-offset: 3px }
+#steamCheck:disabled, #activity .checkOne:disabled, .libraryRow .retryImport:disabled { color: var(--dim) }
 
 /* A new install opens the same controls in a tab that survives store sign-in. */
 .tabOnly { display: none }
@@ -287,7 +301,7 @@ li + li { border-top: 1px solid var(--line) }
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  background: #090a0c;
+  background: radial-gradient(ellipse at top, var(--panel), var(--base));
 }
 .setupTab body {
   width: min(500px, 100vw - 32px);
@@ -295,7 +309,7 @@ li + li { border-top: 1px solid var(--line) }
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--base);
-  box-shadow: 0 18px 64px #0006;
+  box-shadow: 0 18px 64px #00123399;
   overflow: hidden;
 }
 .setupTab .tabOnly { display: flex; align-items: center }
@@ -303,7 +317,7 @@ li + li { border-top: 1px solid var(--line) }
 .setupTab .installed {
   margin-left: 6px;
   gap: 4px;
-  color: var(--lime);
+  color: var(--link);
   font-size: 12px;
   font-weight: 550;
   letter-spacing: normal;
@@ -317,7 +331,7 @@ li + li { border-top: 1px solid var(--line) }
 .setupTab main > div { padding-inline: 23px }
 .setupTab #setup { min-height: 2.84em; line-height: 1.42 }
 .setupTab .claimRow label { line-height: 39px }
-.setupTab .claimRow a { color: var(--lime) }
+.setupTab .claimRow a { color: var(--link) }
 .setupTab #review { border-top: 1px solid var(--line); margin-top: 14px }
 .setupTab footer {
   justify-content: space-between;
@@ -331,11 +345,11 @@ footer b { color: var(--text); font-weight: 550 }
   padding: 10px 17px;
   white-space: nowrap;
   background: var(--panel);
-  border: 1px solid #393c42;
+  border: 1px solid var(--control);
   border-radius: 9px;
   font-weight: 570;
 }
-#closeSetup:hover { border-color: var(--lime) }
+#closeSetup:hover { border-color: var(--sub); background: var(--raised) }
 @media (max-width: 430px) {
   .setupTab body { width: 100vw; height: max(400px, 100dvh); border: 0; border-radius: 0 }
   .setupTab .check { margin-inline: 10px; padding: 12px }

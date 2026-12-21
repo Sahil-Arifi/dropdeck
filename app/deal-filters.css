@@ -43,7 +43,7 @@
 .dealRefine summary:hover,
 .dealRefine[open] summary,
 .resetPrices:enabled:hover { color: var(--text) }
-.dealRefine summary b { color: var(--lime) }
+.dealRefine summary b { color: var(--highlight) }
 .dealRefine summary svg { transition: rotate 180ms; flex: none }
 .dealRefine[open] summary svg { rotate: 180deg }
 .dealRefine .filterbar { margin: 14px 0 24px }
@@ -99,7 +99,7 @@
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #54575f transparent;
+  scrollbar-color: var(--control) transparent;
   padding-right: 6px;
 }
 .offerViewport .empty { min-height: 125px; padding: 28px 8px }
@@ -118,9 +118,9 @@
   height: 36px;
   font-size: .84rem;
   letter-spacing: -.015em;
-  background: #282a30;
+  background: var(--hover);
 }
-.offerViewport .listingLink:hover { background: #353840 }
+.offerViewport .listingLink:hover { background: var(--selected) }
 .offerViewport .hint, .offerViewport .market p, .offerViewport .attribution { font-size: .82rem }
 .offerViewport .attribution { display: inline-block; margin-top: 7px }
 .offerViewport .market .flex { flex-wrap: wrap }

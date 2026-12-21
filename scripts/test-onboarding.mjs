@@ -8,6 +8,7 @@ import headers from "../cloudflare/headers.json" with { type: "json" };
 
 const origin = "https://setup.invalid";
 const zip = "/dropdeck-companion.zip";
+const listing = "https://chromewebstore.google.com/detail/nbjmggkglanmfdkbadebglpcpodcclkp";
 const installed = { version: manifest.version, enabled: [], hours: 6, sync: false };
 const errors = [];
 const browser = await chromium.launch({ channel: "chromium", args: ["--host-resolver-rules=MAP * ~NOTFOUND"] });
@@ -15,15 +16,20 @@ const button = (scope, name) => scope.getByRole("button", { name, exact: true })
 const heading = (scope, name) => scope.getByRole("heading", { name, exact: true }).waitFor();
 const download = (scope) => scope.locator('a[download][href="/dropdeck-companion.zip"]');
 
-async function setup(mobile, connected = false, folderPicker = false) {
+async function setup(mobile, connected = false, folderPicker = false, { open = true, extension } = {}) {
   const context = await browser.newContext({
     offline: true, serviceWorkers: "block", reducedMotion: mobile ? "reduce" : "no-preference",
     viewport: mobile ? { width: 360, height: 740 } : { width: 1366, height: 768 },
     isMobile: mobile, hasTouch: mobile,
   });
+  await context.addCookies([{ name: "fixture", value: "private", url: origin }]);
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin === origin && route.request().method() === "GET") {
+      if (url.pathname === "/api/extension") {
+        if (await route.request().headerValue("cookie")) errors.push("Availability check sent cookies");
+        return extension ? extension(route) : route.fulfill({ json: { available: false } });
+      }
       if (url.pathname === "/api/library") return route.fulfill({ json: {
         local: true, login: true, sync: true, steam: null, entries: [],
       } });
@@ -64,8 +70,8 @@ async function setup(mobile, connected = false, folderPicker = false) {
       window.dispatchEvent(new Event("dropdeck:status"));
     });
   }, installed);
-  await page.goto(origin + "/#auto-claim");
-  await page.getByRole("dialog").waitFor();
+  await page.goto(origin + (open ? "/#auto-claim" : "/"));
+  if (open) await page.getByRole("dialog").waitFor();
   return page;
 }
 
@@ -89,6 +95,7 @@ async function firstVisit(mobile) {
   await heading(panel, "Auto-claim");
   await checkFit(panel);
   assert.equal(await panel.locator(".walkthrough").count(), 0);
+  assert.equal(await panel.locator('a[href*="chromewebstore.google.com"]').count(), 0);
   assert.equal(await button(panel, "Save extension folder").count(), 0);
   assert.equal(await download(panel).count(), 1);
   const box = await download(panel).boundingBox();
@@ -142,6 +149,64 @@ async function firstVisit(mobile) {
   assert.equal(await download(panel).count(), 1);
   await page.context().close();
   return files;
+}
+
+async function storeInstall(mobile) {
+  let checks = 0;
+  const page = await setup(mobile, false, false, {
+    open: false,
+    extension(route) {
+      checks++;
+      return route.fulfill({ json: { available: true, url: "https://ignored.invalid" } });
+    },
+  });
+  const panel = page.getByRole("dialog");
+  await button(page, "Auto-claim").waitFor();
+  assert.equal(checks, 0, "The dashboard should not probe for a store listing");
+  await button(page, "Auto-claim").click();
+  const install = panel.getByRole("link", { name: "Install from Chrome Web Store" });
+  await install.waitFor();
+  assert.equal(await install.getAttribute("href"), listing);
+  assert.equal(await install.getAttribute("target"), "_blank");
+  assert.match(await install.getAttribute("rel"), /noopener/);
+  assert.equal(await download(panel).isVisible(), false);
+  assert.doesNotMatch(await panel.innerText(), /Developer mode/);
+  await checkFit(panel);
+  await panel.getByText("Install manually", { exact: true }).click();
+  assert.ok(await download(panel).isVisible());
+  await checkFit(panel);
+  await publish(page, installed);
+  const summary = panel.getByText("Extension version " + manifest.version);
+  await summary.waitFor();
+  assert.equal(checks, 1, "The current version does not require an update check");
+  await summary.click();
+  const update = panel.getByRole("link", { name: "View in Chrome Web Store" });
+  await update.waitFor();
+  assert.equal(await update.getAttribute("href"), listing);
+  assert.equal(checks, 2);
+  await publish(page, { ...installed, version: "1.5.0" });
+  await panel.getByText("Update to " + manifest.version).waitFor();
+  await update.waitFor();
+  assert.equal(checks, 3);
+  assert.equal(await download(panel).isVisible(), false);
+  await panel.getByText("Update manually", { exact: true }).click();
+  assert.ok(await download(panel).isVisible());
+  await checkFit(panel);
+  await page.context().close();
+}
+
+async function storeFallback() {
+  for (const reply of [{ status: 503, json: { available: true } }, { json: { available: "true" } }, { body: "offline" }]) {
+    const page = await setup(false, false, false, { open: false, extension: route => route.fulfill(reply) });
+    const fetched = page.waitForResponse(origin + "/api/extension");
+    await button(page, "Auto-claim").click();
+    await (await fetched).finished();
+    const panel = page.getByRole("dialog");
+    await button(panel, "Copy address").click();
+    assert.equal(await panel.locator('a[href*="chromewebstore.google.com"]').count(), 0);
+    assert.ok(await download(panel).isVisible());
+    await page.context().close();
+  }
 }
 
 async function saveFolder(files, occupied) {
@@ -247,7 +312,9 @@ async function returning(mobile) {
 }
 
 try {
+  await storeFallback();
   for (const mobile of [false, true]) {
+    await storeInstall(mobile);
     const files = await firstVisit(mobile);
     if (!mobile) {
       await saveFolder(files, true);
@@ -255,7 +322,7 @@ try {
       console.log("Folder save matched all ZIP files and preserved the occupied folder.");
     }
     await returning(mobile);
-    console.log((mobile ? "Mobile" : "Desktop") + " guide, ZIP, re-enable, status, update and error recovery passed.");
+    console.log((mobile ? "Mobile" : "Desktop") + " store install, guide, ZIP, re-enable, status, update and error recovery passed.");
   }
   assert.deepEqual(errors, []);
 } finally {

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://games.dropdeck-app.workers.dev/"><strong>Open Dropdeck</strong></a> &nbsp; · &nbsp;
+  <a href="https://dropdeckapp.pages.dev/"><strong>dropdeckapp.pages.dev</strong></a> &nbsp; · &nbsp;
   <a href="SETUP.md">Set up auto-claim</a> &nbsp; · &nbsp;
   <a href="PRIVACY.md">Privacy</a> &nbsp; · &nbsp;
   <a href="docs/DEVELOPMENT.md">Development</a>
@@ -15,7 +15,7 @@
 
 ## Start with a game
 
-Open the [dashboard](https://games.dropdeck-app.workers.dev/) and try searching for **Cyberpunk**. The base game and *Phantom Liberty* appear in separate sections when both have listings. Choose **Keys** and the cards update to show the cheapest matching key. Open a card to check where it activates and follow the store link.
+Open the [dashboard](https://dropdeckapp.pages.dev/) and try searching for **Cyberpunk**. The base game and *Phantom Liberty* appear in separate sections when both have listings. Choose **Keys** and the cards update to show the cheapest matching key. Open a card to check where it activates and follow the store link.
 
 Dropdeck is free. Browsing, comparing prices and saving games work without an account or extension.
 
@@ -30,7 +30,7 @@ Press <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> to search. Pri
 
 ## Optional browser companion
 
-[Open setup](https://games.dropdeck-app.workers.dev/#auto-claim) in desktop Brave or Chrome. The companion checks eligible offers in the browser where you signed in. Choose each store individually. All stores start off.
+[Open setup](https://dropdeckapp.pages.dev/setup) in desktop Brave or Chrome. The companion checks eligible offers in the browser where you signed in. Choose each store individually. All stores start off.
 
 - **Auto-claim** supports selected giveaways from Epic Games, GOG and IndieGala, plus eligible Prime Gaming offers with an existing membership. Some checkouts require separate approval.
 - **Alerts** are available for Steam, itch.io and STOVE. Steam auto-claim is a separate opt-in with account risk.
@@ -40,6 +40,8 @@ The dashboard can stay closed. The browser needs to run with the extension enabl
 
 > [!WARNING]
 > [Steam prohibits automation](https://store.steampowered.com/subscriber_agreement/#4) and may restrict or close an account. Leave **Steam · Free to keep** off to use alerts only. Linking Steam for library sync does not enable claims.
+
+[![Dropdeck extension showing store controls](docs/web-store/01-auto-claim.png)](SETUP.md)
 
 [Installation and troubleshooting](SETUP.md) · [Permissions and saved data](PRIVACY.md) · [Companion source](companion/)
 

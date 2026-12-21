@@ -303,6 +303,24 @@ export function Hero({
   const [paused, pause] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [outOfView, hide] = useState(false);
   const banner = useRef<HTMLElement>(null);
+  const indicators = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const list = indicators.current;
+    const active = list?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (!list || !active) return;
+    // A busy giveaway week can outgrow a phone. Follow the active indicator
+    // as its progress bar expands, without scrolling the dashboard itself.
+    const reveal = () => {
+      const item = active.getBoundingClientRect();
+      const frame = list.getBoundingClientRect();
+      if (item.left < frame.left) list.scrollLeft -= frame.left - item.left;
+      else if (item.right > frame.right) list.scrollLeft += item.right - frame.right;
+    };
+    const observer = new ResizeObserver(reveal);
+    observer.observe(active);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [index, games.length]);
   useEffect(() => {
     if (!games.length || !banner.current) return;
     let inView = true;
@@ -455,7 +473,7 @@ export function Hero({
             dots?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]")[(current + by + games.length) % games.length]?.focus();
           }}
         >
-          <div className="dots">
+          <div className="dots" ref={indicators}>
             <button className="pauseSlides" onClick={() => pause(!paused)}
               aria-label={paused ? "Play slideshow" : "Pause slideshow"}>
               {paused ? <Play size={13} fill="currentColor"/> : <Pause size={13} fill="currentColor"/>}

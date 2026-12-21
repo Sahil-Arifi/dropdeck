@@ -14,7 +14,7 @@
 }
 .shuffleDie,
 .shuffleGame:is(:hover, :focus-visible) {
-  color: var(--lime);
+  color: var(--highlight);
 }
 @media (prefers-reduced-motion: no-preference) {
   .shuffleGame:active {

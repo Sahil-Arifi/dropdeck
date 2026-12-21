@@ -1,5 +1,6 @@
 import headers from "./headers.json" with { type: "json" };
 import { serveAsset } from "./static.mjs";
+import extension from "../api/extension.mjs";
 import steam from "../api/steam.mjs";
 import free from "../api/free.mjs";
 import deals from "../api/deals.mjs";
@@ -7,6 +8,7 @@ import { dealPage } from "../server/prices.mjs";
 import library from "../api/library.mjs";
 
 const routes = new Map([
+  ["/api/extension", extension],
   ["/api/steam", steam],
   ["/api/free", free],
   ["/api/deals", deals],
@@ -67,14 +69,18 @@ async function readBody(request) {
 }
 
 async function api(request, url, handler, env, ctx) {
-  const feed = handler === free || handler === deals;
+  const listing = handler === extension;
+  const feed = handler === free || handler === deals || listing;
   if (request.method !== "GET" && (request.method !== "POST" || feed))
     return reject(405, { Allow: feed ? "GET" : "GET, POST" });
   if (url.search.length > (handler === steam ? 8192 : 3072)) return reject(414);
 
   let path = url.pathname + url.search;
   let shared = false;
-  if (feed) {
+  if (listing) {
+    if (url.search) return reject(400);
+    shared = true;
+  } else if (feed) {
     const query = publicQuery(url, handler === deals);
     if (!query) return reject(400);
     path = query.path;
@@ -129,7 +135,9 @@ async function api(request, url, handler, env, ctx) {
       payload = body;
     },
     json(data) {
-      if (shared) {
+      if (listing) {
+        fresh = typeof data.available === "boolean";
+      } else if (shared) {
         const age = Date.now() - data.updated;
         fresh = Array.isArray(data.games) && data.games.length > 0 && age >= 0 && age < 600_000;
       }

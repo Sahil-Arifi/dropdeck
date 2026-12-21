@@ -17,7 +17,7 @@ export default defineConfig({
       configureServer(server) {
         process.env.DROPDECK_SIGNING_KEY ??= randomBytes(32).toString("hex");
         server.middlewares.use(async (req, res, next) => {
-          const match = req.url?.match(/^\/api\/(free|deals|steam|library)(?:\?|$)/);
+          const match = req.url?.match(/^\/api\/(free|deals|steam|library|extension)(?:\?|$)/);
           if (!match) return next();
           try {
             const route = new URL("./api/" + match[1] + ".mjs", import.meta.url);

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Dropdeck · Auto-claim",
   "description": "Check free PC games and collect eligible offers in your signed-in browser. Choose stores individually.",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "minimum_chrome_version": "120",
   "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
   "action": { "default_title": "Dropdeck", "default_popup": "popup.html" },

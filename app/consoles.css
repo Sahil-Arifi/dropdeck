@@ -20,9 +20,9 @@
   line-height: 1.35;
   margin-top: 3px;
 }
-.consoleRow [data-status="synced"] { color: var(--lime) }
+.consoleRow [data-status="synced"] { color: var(--highlight) }
 .consoleRow :is([data-status="error"], [data-status="sign-in"], [data-status="review"]) {
-  color: #ffcb86;
+  color: var(--text);
 }
 .consoleLinks,
 .consoleLinks a {
@@ -35,14 +35,14 @@
   min-height: 36px;
   padding: 0 5px;
   border-radius: 6px;
-  color: #ced0d7;
+  color: var(--soft-text);
   font-size: .8rem;
   font-weight: 540;
   white-space: nowrap;
 }
-.consoleLinks a:focus-visible { color: var(--lime) }
+.consoleLinks a:focus-visible { color: var(--highlight) }
 @media (hover: hover) {
-  .consoleLinks a:hover { background: var(--hover); color: var(--lime) }
+  .consoleLinks a:hover { background: var(--hover); color: var(--highlight) }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .consoleLinks svg { transition: transform .18s var(--glide) }

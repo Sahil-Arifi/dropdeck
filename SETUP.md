@@ -1,14 +1,14 @@
 # Set up Dropdeck
 
-[Open companion setup](https://games.dropdeck-app.workers.dev/#auto-claim) · [Dashboard](https://games.dropdeck-app.workers.dev/) · [Privacy and permissions](PRIVACY.md)
+[Open companion setup](https://dropdeckapp.pages.dev/setup) · [Dashboard](https://dropdeckapp.pages.dev/) · [Privacy and permissions](PRIVACY.md)
 
 **Already installed?** Open the browser’s Extensions menu and choose **Dropdeck**. Skip to [Choose your stores](#choose-your-stores).
 
-The optional companion runs in desktop Brave or Chrome. You can use the dashboard without it. This free distribution requires **Developer mode** and your approval in the browser. Saving the files is only the first step.
+The optional companion runs in desktop Brave or Chrome. You can use the dashboard without it. Open [setup](https://dropdeckapp.pages.dev/setup). When **Install from Chrome Web Store** appears, select it and confirm in your browser. Skip to [Choose your stores](#choose-your-stores). If the store listing is unavailable, use the manual steps below. Enable only one copy per browser profile.
 
-## Install the companion
+## Install the companion manually
 
-1. Open [setup](https://games.dropdeck-app.workers.dev/#auto-claim). If **Save extension folder** is available, create and select an empty folder called `Dropdeck` somewhere you can keep it. Approve writing the files there.
+1. Open [setup](https://dropdeckapp.pages.dev/setup). If **Save extension folder** is available, create and select an empty folder called `Dropdeck` somewhere you can keep it. Approve writing the files there.
 2. Open a new tab. Enter `brave://extensions` in Brave or `chrome://extensions` in Chrome. Turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder containing `manifest.json`. Leave that folder in place. Your browser uses it to run the extension.
 
@@ -44,7 +44,7 @@ You can close the dashboard and setup tab. The browser needs to stay running wit
 
 Each option starts off. Only enable one if you understand and accept its specific terms.
 
-- **Epic $0.00 checkout** applies to single-game “Add to library” orders. Enabling it certifies that you are over 18, authorized to use the payment method and agree to the [Epic license](https://www.epicgames.com/store/eula?lang=en-US). The companion may continue past a compatibility notice for Windows games on macOS.
+- **Epic $0.00 checkout** applies to single-game “Add to library” orders. Enabling it certifies that you are over 18, authorized to use the payment method and agree to the [Epic license](https://legal.epicgames.com/store/eula). The companion may continue past a compatibility notice for Windows games on macOS.
 - **GOG giveaway marketing** approves the specified marketing condition on qualifying giveaways. Promotional messages may come from GOG by email and through GOG and its trusted partners. Turning it off stops future approvals. Change existing consent on GOG.
 - **Prime to GOG** uses a one-time game code from the active Prime account on the active GOG account. Check both accounts first. Both stores must be enabled and signed in. Turning either store off clears this option.
 
@@ -81,6 +81,6 @@ Purchase histories can miss physical games, subscriptions or older orders. Use *
 
 ## Update or remove
 
-The current companion is **1.6.5**. Unpacked installs require manual updates. Replace the files in the original extension folder with the contents of the latest ZIP, then choose **Reload** on the Dropdeck card in Extensions. Refresh the dashboard. Keeping the original folder helps preserve your settings.
+The current companion is **1.6.6**. Unpacked installs require manual updates. Replace the files in the original extension folder with the contents of the latest ZIP, then choose **Reload** on the Dropdeck card in Extensions. Refresh the dashboard. Keeping the original folder helps preserve your settings.
 
 Use the Extensions page to disable or remove Dropdeck. Removing the extension clears its local settings and Activity. Guest and linked library records are managed separately. See [Privacy](PRIVACY.md#your-controls).

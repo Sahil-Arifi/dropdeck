@@ -30,7 +30,7 @@
   transition: color .2s;
 }
 .librarySync summary::-webkit-details-marker { display: none }
-.librarySync summary small { color: #f3c985; font-size: inherit }
+.librarySync summary small { color: var(--text); font-size: inherit }
 .librarySync summary:hover,
 .librarySync[open] summary { color: var(--text) }
 .librarySync summary svg:last-child { transition: rotate .2s var(--glide) }
@@ -38,7 +38,7 @@
 .librarySync p,
 .librarySync ul { max-width: 680px; font-size: .88rem; margin: 6px 0 14px }
 .librarySync b { color: var(--text); font-weight: 520 }
-.librarySync .text { color: var(--lime) }
+.librarySync .text { color: var(--highlight) }
 .librarySync ul { list-style: none; padding: 0 }
 .librarySync li { gap: 12px; padding: 10px 0; min-height: 47px }
 .librarySync li + li { border-top: 1px solid var(--line) }
@@ -50,8 +50,8 @@
 .librarySync li a:hover { color: var(--text) }
 .librarySync time { white-space: nowrap }
 .librarySync time.withCount::before { content: " · " }
-.librarySync [data-state=synced], .librarySync .syncing { color: var(--lime) }
-.librarySync li [data-state]:not([data-state=synced]) { color: #f3c985 }
+.librarySync [data-state=synced], .librarySync .syncing { color: var(--highlight) }
+.librarySync li [data-state]:not([data-state=synced]) { color: var(--text) }
 .libraryBar { justify-content: space-between; margin: 18px 0 24px; gap: 14px; flex-wrap: wrap }
 .libraryFilters { gap: 10px; min-width: 0 }
 .libraryFilters .field { width: 156px }
@@ -64,7 +64,7 @@
   border: 1px solid var(--line);
   font-size: .86rem;
 }
-.libraryFilters .field .ddTrigger:hover { border-color: #ffffff40 }
+.libraryFilters .field .ddTrigger:hover { border-color: var(--control) }
 .librarySearch {
   width: clamp(180px, 20vw, 288px);
   padding: 0 11px;
@@ -73,7 +73,7 @@
   color: var(--sub);
   transition: border-color .15s;
 }
-.librarySearch:focus-within { border-color: var(--lime) }
+.librarySearch:focus-within { border-color: var(--highlight) }
 .librarySearch input {
   width: 100%;
   min-width: 0;
@@ -93,8 +93,8 @@
 
 /* Compact typographic covers for owned titles with no artwork in the store. */
 .titleCover {
-  --paper: #252d46;
-  --ink: #aabfff;
+  --paper: var(--hover);
+  --ink: var(--highlight);
   color: var(--ink);
   background: var(--paper);
   position: relative;
@@ -103,11 +103,11 @@
   container-type: inline-size;
   overflow: hidden;
 }
-.titleCover[data-ink="1"] { --paper: #422129; --ink: #ffab91 }
-.titleCover[data-ink="2"] { --paper: #163a32; --ink: #9edbbf }
-.titleCover[data-ink="3"] { --paper: #38294b; --ink: #d8b4fc }
-.titleCover[data-ink="4"] { --paper: #443628; --ink: #ffd693 }
-.titleCover[data-ink="5"] { --paper: #19313e; --ink: #89d2eb }
+.titleCover[data-ink="1"] { --paper: var(--accent-hover); --ink: var(--text) }
+.titleCover[data-ink="2"] { --paper: var(--card); --ink: var(--highlight) }
+.titleCover[data-ink="3"] { --paper: var(--line); --ink: var(--text) }
+.titleCover[data-ink="4"] { --paper: var(--selected); --ink: var(--soft-text) }
+.titleCover[data-ink="5"] { --paper: var(--bg); --ink: var(--sub) }
 .titleCover::before {
   content: "";
   position: absolute;

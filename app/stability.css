@@ -7,20 +7,20 @@ html { scrollbar-gutter:stable }
 .browse .sectionTitle { min-height:36px; flex-wrap:nowrap }
 .browse .sectionTitle h2 { min-width:0; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
 .browse .sectionTitle .reset { flex:none }
-.grid .cardPrice,.list .cardPrice { display:flex; align-items:baseline; gap:8px; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--lime) }
+.grid .cardPrice,.list .cardPrice { display:flex; align-items:baseline; gap:8px; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--highlight) }
 .grid .cardPrice { margin-top:9px }
 .cardPrice small { font-size:.8rem; color:var(--sub) }
 .cardPrice b { font-weight:650 }
-.meta .delivery { flex:none; font-size:.81rem; color:#d4d6df }
+.meta .delivery { flex:none; font-size:.81rem; color:var(--soft-text) }
 .list .game:has(.cardPrice) .meta { gap:10px; flex-wrap:wrap }
 .list .game:has(.cardPrice) .meta span { overflow:hidden }
 .browserMerge { padding:14px 0 }
 .browserMerge .soft { margin-top:10px }
 .walkthrough { display:flex; flex-direction:column; height:min(355px,85dvh); overflow:auto }
-.walkthrough .eyebrow { color:var(--lime); font-size:.85rem }
+.walkthrough .eyebrow { color:var(--highlight); font-size:.85rem }
 .walkthrough .steps { display:flex; gap:6px; margin:23px 0 27px }
-.walkthrough .steps span { height:3px; flex:1; border-radius:2px; background:#414247; transition:background .2s }
-.walkthrough .steps [data-filled=true] { background:var(--lime) }
+.walkthrough .steps span { height:3px; flex:1; border-radius:2px; background:var(--line); transition:background .2s }
+.walkthrough .steps [data-filled=true] { background:var(--highlight) }
 .walkthrough p { margin:14px 0 20px; line-height:1.6 }
 .walkthrough .actions { margin-top:auto; flex-wrap:nowrap }
 .walkthrough .actions .primary { width:132px; justify-content:center }
@@ -29,7 +29,7 @@ dialog:has(.detailCopy) { width:min(510px,94vw); height:min(650px,90dvh); overfl
 dialog:has(.detailCopy) .modalInner { height:100%; display:flex; flex-direction:column }
 dialog:has(.detailCopy) .detailArt { flex:none; width:100%; aspect-ratio:auto; height:clamp(85px,32dvh,258px) }
 .pad.details { display:flex; flex:1; min-height:0; flex-direction:column; padding:22px 25px 14px }
-.detailCopy { flex:1; overflow:auto; scrollbar-width:thin; scrollbar-color:#515359 transparent; overscroll-behavior:contain; padding-right:6px }
+.detailCopy { flex:1; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--control) transparent; overscroll-behavior:contain; padding-right:6px }
 .detailCopy p { font-size:.91rem; line-height:1.55 }
 .details .actions { flex:none; margin:14px 0 0; align-items:center; gap:8px; flex-wrap:nowrap }
 .details .actions :is(.soft,.primary) { justify-content:center; height:43px; padding-inline:15px; font-size:.9rem; white-space:nowrap }

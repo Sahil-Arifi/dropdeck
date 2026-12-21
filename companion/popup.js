@@ -311,7 +311,10 @@ function render() {
     const when = new Date(state.lastAutoRun).toISOString();
     $("#autoTime").textContent = "Last automatic check · " + when.slice(0, 10) + " " + when.slice(11, 16) + " UTC";
   }
-  const key = JSON.stringify([results, running, importing, enabled, saving]);
+  // Activity actions depend on the stores that can claim. Switching Steam
+  // between alerts and auto-claim can leave the enabled count unchanged.
+  const autoStores = stores.filter(s => s.enabled && s.mode === "auto").map(s => s.name);
+  const key = JSON.stringify([results, running, importing, autoStores, saving]);
   if (key !== historyKey) {
     $("#empty").hidden = Boolean(results.length);
     $("#activity ul").replaceChildren(...results.map(resultRow));

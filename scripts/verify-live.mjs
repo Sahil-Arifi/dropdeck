@@ -1,4 +1,4 @@
-// Read-only deployment smoke test. No sign-in, browser state or store requests.
+// Read-only deployment smoke test. No sign-in, browser state or direct store requests.
 import assert from "node:assert/strict";
 import bundle from "../dist/worker-assets.json" with { type:"json" };
 import headers from "../cloudflare/headers.json" with { type:"json" };
@@ -20,7 +20,16 @@ async function read(path) {
 
 const entries = Object.entries(bundle.manifest);
 const paths = new Set(entries.map(([path]) => path));
-for (const path of ["/index.html", "/dropdeck-companion.zip"]) assert.ok(paths.has(path), path);
+for (const path of ["/index.html", "/dropdeck-companion.zip", "/robots.txt", "/sitemap.xml"])
+  assert.ok(paths.has(path), path);
+for (const [path, destination] of [["/",dashboard],["/setup",dashboard+"#auto-claim"]]) {
+  const response = await fetch("https://dropdeckapp.pages.dev"+path, {
+    method: "HEAD", credentials: "omit", redirect: "manual", signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(response.status, 301, path);
+  assert.equal(response.headers.get("location"), destination);
+}
+console.log("Dashboard and setup shortcuts point to the installed extension’s origin.");
 for (let i = 0; i < entries.length; i += 4) {
   await Promise.all(entries.slice(i, i + 4).map(async ([file, {hash, size}]) => {
     const expected = bundle.assets[hash];
@@ -35,6 +44,9 @@ for (let i = 0; i < entries.length; i += 4) {
   }));
 }
 console.log(entries.length + " public files match this build including companion " + companion.version + ".");
+const listing = await (await read("/api/extension")).json();
+assert.equal(typeof listing.available, "boolean");
+console.log("Chrome Web Store install button", listing.available ? "available" : "hidden until public");
 const previous = new Set();
 for (const path of ["/api/free?cc=US", "/api/deals?cc=US&browser=1", "/api/deals?cc=US&browser=1&q=cyberpunk",
   "/api/deals?cc=US&page=1", "/api/deals?cc=US&page=2"]) {

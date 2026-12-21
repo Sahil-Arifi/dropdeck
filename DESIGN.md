@@ -1,10 +1,15 @@
 # Dropdeck interface
 
-The deployed Discover page pairs a near-black background with bright game art. Let the title, offer type, destination and deadline answer the first question in one glance. Keep prices and account details one click away.
+The Discover page pairs a navy background with full-color game art. Keep the title, offer type, destination and deadline visible at a glance. Keep prices and account details one click away.
 
 ## Color and type
 
-Use Inter for interface text and Anton for the oversized spotlight title. Both fonts ship with the site. The existing background is #0D0E10, panels are #191A1E, primary text is #F7F7F8 and supporting text is #A4A5AE. Reserve #B1F75D for primary actions, the active navigation line and progress. Ownership uses a green check with text, so color alone never carries the meaning.
+Use Inter for interface text and Anton for the oversized spotlight title. Both fonts ship with the site. The dashboard, companion and artwork use the same [blue and slate palette](https://coolors.co/palette/0466c8-0353a4-023e7d-002855-001845-001233-33415c-5c677d-7d8597-979dac).
+
+- Use #001233 for the page, #001845 for panels and #002855 for raised controls.
+- Use #0466C8 for primary actions with white labels, #0353A4 for hover and #023E7D for selected surfaces.
+- Use #33415C and #5C677D for dividers and control outlines. Reserve #7D8597 for disabled items. Use #979DAC and lighter tints for supporting text.
+- Pair ownership and status colors with icons and text. Keep original store marks and game covers in their own colors.
 
 ## Structure
 

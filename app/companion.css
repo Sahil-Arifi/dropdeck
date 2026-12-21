@@ -1,5 +1,5 @@
 .autoButton {
-  color: #d6d8df;
+  color: var(--soft-text);
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -12,13 +12,13 @@
 .autoButton svg,
 .companionStatus > svg,
 .capabilities > div > svg:last-child {
-  color: var(--lime);
+  color: var(--highlight);
 }
 .autoButton.live svg {
-  fill: var(--lime);
+  fill: var(--highlight);
 }
 .autoButton:hover {
-  color: var(--lime);
+  color: var(--highlight);
 }
 .autoButton svg {
   transition:
@@ -28,10 +28,10 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .autoButton:hover svg {
     transform: rotate(12deg) scale(1.15);
-    fill: var(--lime);
+    fill: var(--highlight);
   }
   .automation summary:hover {
-    color: var(--lime);
+    color: var(--highlight);
   }
   .automation details[open] > :is(p, ol) {
     animation: reveal 0.22s var(--glide);
@@ -55,7 +55,7 @@
   }
 }
 .automation .eyebrow {
-  color: var(--lime);
+  color: var(--highlight);
   margin-bottom: 12px;
 }
 .automation h2 {
@@ -75,7 +75,7 @@
 .companionStatus {
   margin-top: 18px;
   padding: 16px;
-  background: #23262a;
+  background: var(--card);
   border-radius: 11px;
 }
 .companionStatus p {
@@ -114,6 +114,17 @@
   width: 100%;
   margin-top: 16px;
 }
+.automation .storeInstall .getCompanion {
+  color: var(--text);
+  white-space: normal;
+  text-align: center;
+  min-height: 44px;
+  height: auto;
+  padding: 10px;
+}
+.storeInstall > .getCompanion { margin-bottom: 16px }
+.storeInstall > details > div.installSteps { border: 0 }
+.storeInstall .installer .getCompanion { margin-top: 0 }
 .automation .installSteps { margin-top: 16px; border-bottom: 1px solid var(--line) }
 .automation details {
   border-top: 1px solid var(--line);
@@ -139,11 +150,11 @@
 .automation li::marker,
 .automation details a,
 .automation .text {
-  color: var(--lime);
+  color: var(--highlight);
 }
 .automation li b,
 .automation code {
-  color: #d7d8da;
+  color: var(--soft-text);
   font-weight: 500;
 }
 .automation :is(.text, details p:last-child) {
@@ -157,7 +168,7 @@
 }
 .note .text {
   margin-top: 12px;
-  color: var(--lime);
+  color: var(--highlight);
 }
 .autoButton {
   border-radius: 7px;
@@ -187,7 +198,7 @@
   margin-bottom: 6px;
 }
 .settings .accountHeading h3 { margin: 0 }
-.accountHeading .text { color: var(--lime); min-height: 32px }
+.accountHeading .text { color: var(--highlight); min-height: 32px }
 .storeAccount {
   gap: 14px;
   min-height: 60px;
@@ -217,20 +228,20 @@
   margin-top: 3px;
 }
 .storeAccount small { display: block }
-.storeAccount[data-state="confirmed"] small { color: var(--lime) }
-.storeAccount[data-state="sign-in"] small { color: #ffcb86 }
+.storeAccount[data-state="confirmed"] small { color: var(--highlight) }
+.storeAccount[data-state="sign-in"] small { color: var(--text) }
 .storeAction {
-  color: #ced0d7;
+  color: var(--soft-text);
   gap: 5px;
   font-size: .825rem;
   font-weight: 540;
   white-space: nowrap;
 }
 .settings p.profileHint { font-size: .83rem }
-.storeAccount:focus-visible .storeAction { color: var(--lime) }
+.storeAccount:focus-visible .storeAction { color: var(--highlight) }
 @media (hover: hover) {
   .storeAccount:hover { background: var(--hover) }
-  .storeAccount:hover .storeAction { color: var(--lime) }
+  .storeAccount:hover .storeAction { color: var(--highlight) }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .storeAction svg { transition: transform .18s var(--glide) }
@@ -250,12 +261,12 @@
   gap: 8px;
   padding-left: 12px;
   border-radius: 9px;
-  border: 1px solid #ffffff20;
-  background: #222328;
+  border: 1px solid var(--line);
+  background: var(--hover);
 }
 .importTitle > span:focus-within {
-  border-color: #b1f75d99;
-  box-shadow: 0 0 0 3px #b1f75d12;
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 3px #0466c838;
 }
 .importFields input {
   flex: 1;
@@ -297,7 +308,7 @@
   gap: 5px;
   font-size: .84rem;
 }
-.importRow .soft:disabled { color: var(--lime); background: transparent; border-color: transparent }
+.importRow .soft:disabled { color: var(--highlight); background: transparent; border-color: transparent }
 @media (max-width: 480px) {
   .importFields { grid-template-columns: 1fr }
   .importRow { gap: 9px }
@@ -338,9 +349,9 @@
   padding: 6px 12px;
 }
 .copyLocation code { user-select: all; font-size: .82rem }
-.copyLocation button, .setupDocs, .verifyCompanion button { color: var(--lime); min-height: 29px }
+.copyLocation button, .setupDocs, .verifyCompanion button { color: var(--highlight); min-height: 29px }
 .downloadAlt:hover, .copyLocation button:hover, .setupDocs:hover, .verifyCompanion button:hover { color: white }
 .setupDocs { margin-top: 5px }
 .automation .verifyCompanion { color: var(--sub); font-size: .8rem }
 .verifyCompanion button { min-height: 0; font-size: inherit }
-.setupError:not(:empty) { color: #ffca91; margin-top: 10px; font-size: .84rem; line-height: 1.45 }
+.setupError:not(:empty) { color: var(--text); margin-top: 10px; font-size: .84rem; line-height: 1.45 }

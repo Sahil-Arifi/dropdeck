@@ -10,10 +10,10 @@
   height: 43px;
   width: 100%;
   padding-inline: 13px;
-  border: 1px solid #ffffff20;
+  border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--text);
-  background: #222328;
+  background: var(--hover);
   font-size: .93rem;
   letter-spacing: -.018em;
   text-align: left;
@@ -28,15 +28,15 @@
   transition: color .16s, rotate .22s var(--glide);
 }
 .filterbar .ddTrigger, .calendar .ddTrigger { background: var(--card) }
-.wide .filterbar .ddTrigger { background: #222328; font-size: .89rem }
+.wide .filterbar .ddTrigger { background: var(--hover); font-size: .89rem }
 .calendar .sectionTitle .ddTrigger { width: 155px }
-.field > .ddTrigger:hover { border-color: #ffffff46 }
+.field > .ddTrigger:hover { border-color: var(--control) }
 .field > .ddTrigger[aria-expanded="true"] {
-  border-color: #b1f75d80;
-  box-shadow: 0 0 0 3px #b1f75d0e;
+  border-color: var(--highlight);
+  box-shadow: 0 0 0 3px #0466c838;
 }
-.ddTrigger[aria-expanded="true"] > svg { color: var(--lime); rotate: 180deg }
-.ddCompact .ddTrigger[data-selected] { color: #111216; background: #f5f5f6; font-weight: 630 }
+.ddTrigger[aria-expanded="true"] > svg { color: var(--highlight); rotate: 180deg }
+.ddCompact .ddTrigger[data-selected] { color: var(--text); background: var(--accent); font-weight: 630 }
 .ddCompact .ddTrigger[data-selected] > svg { color: inherit }
 
 .ddOptions {
@@ -49,10 +49,10 @@
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #595a62 transparent;
+  scrollbar-color: var(--control) transparent;
   color: var(--text);
-  background: #202126;
-  border: 1px solid #ffffff24;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 14px 40px #0007, 0 2px 7px #0004;
   font-size: .9rem;
@@ -76,9 +76,9 @@
 }
 .ddOptions [role="option"] > span { flex: 1; overflow-wrap: anywhere }
 .ddOptions [role="option"] > small { font-size: .7rem; font-weight: 600; color: var(--sub) }
-.ddOptions [aria-selected="true"] { color: var(--lime); font-weight: 610 }
-.ddOptions [data-active] { background: #ffffff12 }
-.ddOptions [data-active][aria-selected="true"] { background: #b1f75d14 }
+.ddOptions [aria-selected="true"] { color: var(--highlight); font-weight: 610 }
+.ddOptions [data-active] { background: var(--hover) }
+.ddOptions [data-active][aria-selected="true"] { background: var(--selected); color: var(--text) }
 @media (prefers-reduced-motion: no-preference) {
   .ddOptions:popover-open { animation: dd-open .16s var(--glide) }
   @keyframes dd-open { from { opacity: 0; transform: scale(.975) } }

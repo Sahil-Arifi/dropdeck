@@ -238,11 +238,63 @@ function InstallSteps() {
   </div>;
 }
 
+const storeListing = "https://chromewebstore.google.com/detail/nbjmggkglanmfdkbadebglpcpodcclkp";
+
+function InstallOptions({ version }: { version?: string }) {
+  const [available, setAvailable] = useState(false);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/extension", { credentials: "omit", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (!controller.signal.aborted && result?.available === true) setAvailable(true);
+      })
+      .catch(() => { /* Keep the local installer available offline. */ });
+    return () => controller.abort();
+  }, []);
+  const manual = version ? <>
+    <p>
+      Installed version {version}. Unzip the download into the original folder and replace its files.
+      Open <code>brave://extensions</code> or <code>chrome://extensions</code> and click Reload on Dropdeck.
+      Refresh this tab. Keep your existing extension to preserve your settings.
+    </p>
+    <a className="text" download href="/dropdeck-companion.zip">
+      Download latest version <Download size={14} />
+    </a>
+  </> : <InstallSteps/>;
+  // A slow availability check must not interrupt a folder save or take focus away.
+  if (!available || started) return <div onFocusCapture={() => setStarted(true)}>
+    {!version && <p>Set up free game claims on your computer in Brave or Chrome. This free install requires Developer mode.</p>}
+    {manual}
+  </div>;
+  return <div className="storeInstall">
+    <p>{version
+      ? "The Chrome Web Store updates store installs automatically. If you installed from a folder or ZIP, use the manual update below."
+      : "Add Dropdeck to Brave or Chrome on your computer. Confirm the installation in your browser, then choose your stores."}</p>
+    <a className="primary getCompanion" href={storeListing} target="_blank" rel="noopener noreferrer">
+      {version ? "View in Chrome Web Store" : "Install from Chrome Web Store"} <ArrowUpRight size={16}/>
+    </a>
+    <details>
+      <summary>{version ? "Update manually" : "Install manually"}</summary>
+      {manual}
+    </details>
+  </div>;
+}
+
+function VersionDetails({ version }: { version: string }) {
+  const needsUpdate = latest.localeCompare(version, "en", { numeric: true }) > 0;
+  const [open, setOpen] = useState(needsUpdate);
+  return <details className="installSteps" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{needsUpdate ? "Update to " + latest : "Extension version " + version}</summary>
+    {open && <InstallOptions version={version}/>}
+  </details>;
+}
+
 export function AutoClaim({ status, settings }: { status?: CompanionStatus; settings: () => void }) {
   const [guide,showGuide] = useState(false);
   if (guide) return <FirstRun done={()=>showGuide(false)}/>;
   const active = modes.filter(({ name }) => autoEnabled(status, name)).length;
-  const needsUpdate = status && latest.localeCompare(status.version, "en", { numeric: true }) > 0;
   const needsLogin = modes.find(({name}) => autoEnabled(status, name) && status?.storeStates?.[name] === "sign-in");
   return (
     <div className="pad automation">
@@ -251,12 +303,11 @@ export function AutoClaim({ status, settings }: { status?: CompanionStatus; sett
       </div>
       <h2>Auto-claim</h2>
       <button className="text replayGuide" onClick={()=>showGuide(true)}>Show quick guide</button>
-      <p>
-        {!status ? "Set up free game claims on your computer in Brave or Chrome. This free install requires Developer mode."
-          : !active ? "Open Dropdeck from your browser’s Extensions menu. Under Stores, turn on auto-claim for the stores you use and allow access."
+      {status && <p>
+        {!active ? "Open Dropdeck from your browser’s Extensions menu. Under Stores, turn on auto-claim for the stores you use and allow access."
           : !status.hours ? "Open Dropdeck in your toolbar. In Settings, change Check frequency from Manual only to a schedule."
           : "The extension claims eligible games while Brave or Chrome is running, even with the dashboard closed. It catches up on overdue checks when you reopen the browser."}
-      </p>
+      </p>}
       {status && (
         <div className="companionStatus">
           <Zap size={19} />
@@ -280,19 +331,7 @@ export function AutoClaim({ status, settings }: { status?: CompanionStatus; sett
           </div>
         </div>
       )}
-      {!status ? <InstallSteps/> : (
-        <details className="installSteps" key={status.version} open={needsUpdate}>
-          <summary>{needsUpdate ? "Update to " + latest : "Extension version " + status.version}</summary>
-            <p>
-              Installed version {status.version}. Unzip the download into the original folder and replace its files.
-              Open <code>brave://extensions</code> or <code>chrome://extensions</code> and click Reload on Dropdeck.
-              Refresh this tab. Keep your existing extension to preserve your settings.
-            </p>
-            <a className="text" download href="/dropdeck-companion.zip">
-              Download latest version <Download size={14} />
-            </a>
-        </details>
-      )}
+      {status ? <VersionDetails key={status.version} version={status.version}/> : <InstallOptions/>}
       <div className="capabilities">
         {modes.map(({ name, detail }) => (
           <div key={name}>
